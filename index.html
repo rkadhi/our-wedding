@@ -15,21 +15,21 @@
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/D21_0923.webp" as="image">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261204-film">
+  <script src="app.js?v=20261204-film" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the invitation</a>
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="Raj and Juhi, home">R<span>&</span>J</a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#our-date">The date</a><a href="#our-story">Our story</a><a href="#celebrations">Celebrations</a><a href="#moments">Our photos</a><a href="#venue">The venue</a>
+      <a href="#our-date">The date</a><a href="#our-story">Our story</a><a href="#celebrations">Celebrations</a><a href="#moments">Our photos</a><a href="#invitation-film">The film</a><a href="#venue">The venue</a>
     </nav>
     <span class="header-date">16 January 2027</span>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu <span class="menu-lines" aria-hidden="true"></span></button>
   </header>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-    <a href="#our-date">The date</a><a href="#our-story">Our story</a><a href="#celebrations">Celebrations</a><a href="#moments">Our photos</a><a href="#venue">The venue</a>
+    <a href="#our-date">The date</a><a href="#our-story">Our story</a><a href="#celebrations">Celebrations</a><a href="#moments">Our photos</a><a href="#invitation-film">The film</a><a href="#venue">The venue</a>
   </nav>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
@@ -154,7 +154,28 @@
       </div>
     </section>
 
-    <!-- FILM_SECTION -->
+    <section class="film-section section-pad" id="invitation-film" aria-labelledby="film-title">
+      <div class="film-copy reveal">
+        <p class="eyebrow">A celebration in motion</p>
+        <h2 id="film-title">A little film.<br><em>A forever feeling.</em></h2>
+        <p>A little light, a little wonder, and an invitation from our hearts to yours.</p>
+        <div class="film-choices" role="group" aria-label="Choose an invitation film">
+          <button class="film-option" type="button" data-film="royal" aria-controls="invitation-video" aria-pressed="true"><span>The full invitation</span><small class="film-selected">Selected</small></button>
+          <button class="film-option" type="button" data-film="short" aria-controls="invitation-video" aria-pressed="false"><span>The short invitation</span><small class="film-selected" hidden>Selected</small></button>
+          <button class="film-option" type="button" data-film="golden" aria-controls="invitation-video" aria-pressed="false"><span>The golden-hour edit</span><small class="film-selected" hidden>Selected</small></button>
+        </div>
+        <a class="text-link film-download" id="download-film" href="assets/film/royal-romance.mp4" download="Raj-Juhi-Full-Invitation.mp4">Download this film</a>
+      </div>
+      <figure class="film-stage reveal">
+        <div class="film-player">
+          <video id="invitation-video" controls playsinline preload="none" poster="assets/film/poster.jpg" src="assets/film/royal-romance.mp4" aria-label="The full invitation — Raj and Juhi wedding film" aria-describedby="film-description">
+            <a id="film-fallback" href="assets/film/royal-romance.mp4">Download the invitation film</a>
+          </video>
+        </div>
+        <figcaption class="film-caption"><h3 id="film-current-title">The full invitation</h3><p id="film-description">A little journey into the days we can’t wait to share with you.</p></figcaption>
+        <p class="screen-reader-only" id="film-selection-status" role="status">The full invitation is selected. Press play when you’re ready.</p>
+      </figure>
+    </section>
 
     <section class="venue section-pad" id="venue" aria-labelledby="venue-title">
       <div class="venue-copy reveal"><p class="eyebrow">Where we’ll make the memories</p><h2 id="venue-title">Meet us<br><em>here.</em></h2><h3>King Water Park<br>& Resort</h3><p>Virpur–Junagadh Highway<br>Taluka Jetpur, Rajkot district<br>Gujarat, India</p><div class="venue-actions"><a class="button" href="https://maps.app.goo.gl/T4GUv7cP3cXpvJ1g9?g_st=aw" target="_blank" rel="noopener noreferrer">Get directions</a><button class="text-link light" id="copy-address" type="button">Copy address</button></div><p class="copy-status" id="copy-status" role="status"></p></div>

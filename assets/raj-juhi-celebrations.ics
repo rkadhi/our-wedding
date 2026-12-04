@@ -1,0 +1,73 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Raj and Juhi//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Raj and Juhi Wedding
+BEGIN:VEVENT
+UID:raj-juhi-0-2027@rkadhi.github.io
+DTSTAMP:20261204T000000Z
+DTSTART:20270115T030000Z
+SUMMARY:Raj and Juhi - Chundadi Utsav
+LOCATION:King Water Park and Resort\, Virpur-Junagadh Highway\, Jetpur\, R
+ ajkot\, Gujarat
+DESCRIPTION:Join Raj and Juhi for their wedding celebrations. All timings 
+ follow Indian Standard Time.
+URL:https://rkadhi.github.io/our-wedding/
+END:VEVENT
+BEGIN:VEVENT
+UID:raj-juhi-1-2027@rkadhi.github.io
+DTSTAMP:20261204T000000Z
+DTSTART:20270115T050000Z
+SUMMARY:Raj and Juhi - Mandap Muhurat
+LOCATION:King Water Park and Resort\, Virpur-Junagadh Highway\, Jetpur\, R
+ ajkot\, Gujarat
+DESCRIPTION:Join Raj and Juhi for their wedding celebrations. All timings 
+ follow Indian Standard Time.
+URL:https://rkadhi.github.io/our-wedding/
+END:VEVENT
+BEGIN:VEVENT
+UID:raj-juhi-2-2027@rkadhi.github.io
+DTSTAMP:20261204T000000Z
+DTSTART:20270115T133000Z
+SUMMARY:Raj and Juhi - Sangeet Sandhya
+LOCATION:King Water Park and Resort\, Virpur-Junagadh Highway\, Jetpur\, R
+ ajkot\, Gujarat
+DESCRIPTION:Join Raj and Juhi for their wedding celebrations. All timings 
+ follow Indian Standard Time.
+URL:https://rkadhi.github.io/our-wedding/
+END:VEVENT
+BEGIN:VEVENT
+UID:raj-juhi-3-2027@rkadhi.github.io
+DTSTAMP:20261204T000000Z
+DTSTART:20270116T033000Z
+SUMMARY:Raj and Juhi - Haldi Utsav
+LOCATION:King Water Park and Resort\, Virpur-Junagadh Highway\, Jetpur\, R
+ ajkot\, Gujarat
+DESCRIPTION:Join Raj and Juhi for their wedding celebrations. All timings 
+ follow Indian Standard Time.
+URL:https://rkadhi.github.io/our-wedding/
+END:VEVENT
+BEGIN:VEVENT
+UID:raj-juhi-4-2027@rkadhi.github.io
+DTSTAMP:20261204T000000Z
+DTSTART:20270116T113000Z
+SUMMARY:Raj and Juhi - Jaan Prasthan
+LOCATION:King Water Park and Resort\, Virpur-Junagadh Highway\, Jetpur\, R
+ ajkot\, Gujarat
+DESCRIPTION:Join Raj and Juhi for their wedding celebrations. All timings 
+ follow Indian Standard Time.
+URL:https://rkadhi.github.io/our-wedding/
+END:VEVENT
+BEGIN:VEVENT
+UID:raj-juhi-5-2027@rkadhi.github.io
+DTSTAMP:20261204T000000Z
+DTSTART:20270116T130000Z
+SUMMARY:Raj and Juhi - Hast Melap
+LOCATION:King Water Park and Resort\, Virpur-Junagadh Highway\, Jetpur\, R
+ ajkot\, Gujarat
+DESCRIPTION:Join Raj and Juhi for their wedding celebrations. All timings 
+ follow Indian Standard Time.
+URL:https://rkadhi.github.io/our-wedding/
+END:VEVENT
+END:VCALENDAR

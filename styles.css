@@ -35,7 +35,6 @@
 .story-adventure figcaption{font:italic 24px var(--serif);color:var(--muted);margin-top:13px}
 .curated-gallery{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:22px}
 .curated-gallery .gallery-photo{grid-row:auto;grid-column:auto;aspect-ratio:3/4}
-.curated-gallery .everyday-photo img{object-position:50% 22%}
 @media(max-width:760px){
   .sunset-hero .hero-media img{object-position:50% 50%}
   .sunset-hero .hero-media:after{background:linear-gradient(180deg,#f5f0e8c2 0%,#f5f0e86e 27%,transparent 46%,transparent 77%,#1c141480 100%)}
@@ -54,8 +53,7 @@
   .story-adventure{margin-top:32px}
   .story-adventure figcaption{font-size:22px}
   .curated-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:12px}
-  .curated-gallery .gallery-photo{aspect-ratio:9/14;grid-row:auto;grid-column:auto}
+  .curated-gallery .gallery-photo{aspect-ratio:3/4;grid-row:auto;grid-column:auto}
   .curated-gallery .gallery-photo:first-child{grid-column:1/-1;aspect-ratio:4/5}
-  .curated-gallery .laughing-photo img{object-position:50% 35%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}

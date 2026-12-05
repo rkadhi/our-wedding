@@ -21,8 +21,8 @@ An original static wedding invitation for 15–16 January 2027. The production f
 | `traditional-portrait.jpeg` | `IMG_7823.jpeg` | Main story portrait |
 | `little-adventures.jpeg` | `IMG_7524.jpeg` | Landscape story photograph |
 | `hand-in-hand.jpeg` | `IMG_7944.jpeg` | Walking portrait |
-| `shared-laughter.jpeg` | `IMG_7927.jpeg` | Small candid portrait |
-| `everyday-us.jpeg` | `IMG_7380.jpeg` | Everyday selfie |
+| `a-quiet-moment.jpeg` | `IMG_8177.jpeg` | Close portrait with joined hands |
+| `flowers-for-you.jpeg` | `IMG_3384(1).jpeg` | Bouquet moment |
 
 Mobile titles sit in the sunset sky, away from the couple’s faces. The travel photograph retains its full 4:3 frame. Captions do not assign unconfirmed occasions, places or dates to the photographs.
 

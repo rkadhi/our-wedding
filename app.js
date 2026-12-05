@@ -62,7 +62,7 @@
   });
 
   // Original photographs open at their full uploaded resolution.
-  const gallery = Array.from(document.querySelectorAll('.gallery-photo'));
+  const gallery = Array.from(document.querySelectorAll('.photo-link'));
   const lightbox = $('#lightbox');
   const image = $('#lightbox-image');
   let photoIndex = 0;

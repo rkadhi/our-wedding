@@ -4,13 +4,27 @@ An original static wedding invitation for 15–16 January 2027. The production f
 
 ## Content
 
-- Original uploaded couple photographs in `assets/photos`, preserved byte-for-byte.
+- Six selected personal photographs in `assets/photos`, preserved byte-for-byte from the new uploads. Each appears once on the page; all six open in the same accessible full-resolution viewer.
+- The earlier D21 pre-wedding set is removed from the current site and current branch so the couple can reserve those pictures for their separate countdown plans. Git history is not rewritten.
 - Immediate photo entrance; no full-screen gate or replay control.
 - Animated date reveal, live countdown in India time, photographic story, six-function schedule, keyboard-accessible photo viewer, venue map and directions.
 - Three selectable invitation-film cuts with guest-controlled playback and an individual download link.
 - No RSVP form, first-party analytics, backend, subscription, paid template, or API key.
 - The invitation text is original editorial copy. It does not invent a meeting date, proposal story or other biographical milestones.
 - The printed invitation was used for names, dates, function starts and venue. Its private contact/address details are not published.
+
+## Selected photographs
+
+| Published asset | Original upload | Placement |
+| --- | --- | --- |
+| `sunset-together.jpeg` | `IMG_6580(1).jpeg` | Sunset entrance |
+| `traditional-portrait.jpeg` | `IMG_7823.jpeg` | Main story portrait |
+| `little-adventures.jpeg` | `IMG_7524.jpeg` | Landscape story photograph |
+| `hand-in-hand.jpeg` | `IMG_7944.jpeg` | Walking portrait |
+| `shared-laughter.jpeg` | `IMG_7927.jpeg` | Small candid portrait |
+| `everyday-us.jpeg` | `IMG_7380.jpeg` | Everyday selfie |
+
+Mobile titles sit in the sunset sky, away from the couple’s faces. The travel photograph retains its full 4:3 frame. Captions do not assign unconfirmed occasions, places or dates to the photographs.
 
 ## Run and publish
 

@@ -21,7 +21,6 @@
     entranceOpening = true;
     entrance.classList.add('is-opening');
     openInvitation.setAttribute('aria-disabled', 'true');
-    openInvitation.textContent = 'Welcome to our forever';
     entranceTimeout = window.setTimeout(finishEntrance, 1850);
   }
   openInvitation.addEventListener('click', () => enterInvitation());

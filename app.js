@@ -7,6 +7,7 @@
   // Native dialog supplies focus containment. Without JS, it stays closed.
   const entrance = $('#wedding-entrance');
   const openInvitation = $('#open-invitation');
+  const entranceControls = [openInvitation, $('#open-doors')];
   let entranceOpening = false;
   let entranceTimeout;
   function finishEntrance() {
@@ -20,10 +21,11 @@
     if (entranceOpening) return;
     entranceOpening = true;
     entrance.classList.add('is-opening');
-    openInvitation.setAttribute('aria-disabled', 'true');
-    entranceTimeout = window.setTimeout(finishEntrance, 1850);
+    entranceControls.forEach(control => control.setAttribute('aria-disabled', 'true'));
+    $('#entrance-button-label').textContent = 'Opening…';
+    entranceTimeout = window.setTimeout(finishEntrance, 1350);
   }
-  openInvitation.addEventListener('click', () => enterInvitation());
+  entranceControls.forEach(control => control.addEventListener('click', () => enterInvitation()));
   $('#skip-entrance').addEventListener('click', () => enterInvitation(true));
   entrance.addEventListener('cancel', event => {event.preventDefault(); enterInvitation(true);});
   entrance.addEventListener('close', () => document.body.classList.remove('entrance-pending'));

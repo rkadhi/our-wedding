@@ -116,50 +116,57 @@
   .venue-copy>p:not(.eyebrow):not(.copy-status){font-size:16px}
 }
 @media(max-width:380px){.brand-logo{width:65px;height:60px}.hero{min-height:590px}.hero-copy h1{font-size:78px}.arrival-countdown .countdown{gap:10px}.arrival-countdown .countdown>div{min-width:46px}.arrival-countdown .count-note{font-size:11px}.moment-card figcaption{font-size:20px}}
-/* A quiet ivory doorway opens onto the single-page invitation. */
+/* A warm, tactile doorway with generous tap targets opens onto the invitation. */
 body.entrance-pending{overflow:hidden}
 .entrance-pending .hero-enter,.entrance-pending .hero-media img{animation-play-state:paused}
 .wedding-entrance.is-opening~main .hero-enter,.wedding-entrance.is-opening~main .hero-media img{animation-play-state:running}
 main:focus{outline:none}
-.wedding-entrance{position:fixed;inset:0;width:100%;height:100vh;height:100svh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent;color:var(--wine);opacity:1;transition:opacity .55s ease 1.15s;isolation:isolate}
+.wedding-entrance{position:fixed;inset:0;width:100%;height:100vh;height:100svh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent;color:var(--wine);opacity:1;transition:opacity .4s ease .75s;isolation:isolate}
 .wedding-entrance:not([open]){display:none}
 .wedding-entrance::backdrop{background:transparent}
 .entrance-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.entrance-wash{position:absolute;inset:0;background:#f8f5ef;transition:opacity 1.2s ease .2s}
-.entrance-layout{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:40px 28px 66px}
-.gate-architecture{position:relative;flex:none;width:min(72vw,440px);height:min(66svh,620px);perspective:1400px}
-.gate-arch{position:absolute;inset:-1px;border:1px solid #bbaa8e;border-radius:50% 50% 0 0 / 35% 35% 0 0;box-shadow:0 14px 36px #4938260b;transition:opacity .8s ease .6s;pointer-events:none}
-.gate-leaf{position:absolute;inset-block:0;width:50%;backface-visibility:hidden;overflow:hidden;transition:transform 1.6s cubic-bezier(.35,.04,.15,1),filter 1.6s ease;will-change:transform}
-.gate-left{left:0;border-top-left-radius:100% 35%;transform-origin:left center;transform:rotateY(0deg);background:linear-gradient(90deg,#eae1d3,#f2ebdf)}
-.gate-right{right:0;border-top-right-radius:100% 35%;transform-origin:right center;transform:rotateY(0deg);background:linear-gradient(90deg,#f2ebdf,#eae1d3)}
-.gate-architecture:after{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(to bottom,#b9a68a80 0%,#b9a68a80 calc(51% - 78px),transparent calc(51% - 58px),transparent calc(51% + 58px),#b9a68a80 calc(51% + 78px),#b9a68a80 100%);transition:opacity .25s ease;pointer-events:none}
-.gate-monogram{position:absolute;top:51%;left:50%;width:108px;height:auto;transform:translate(-50%,-50%);opacity:1;transition:opacity .3s ease,transform .6s ease;pointer-events:none}
-.entrance-open{flex:none;min-height:48px;padding:10px 18px;border:0;background:transparent;color:var(--wine);font-size:13px;font-weight:500;letter-spacing:.08em;transition:opacity .25s ease,color .3s ease}
-.entrance-open span{display:block;padding-bottom:6px;border-bottom:1px solid #b8a38a;transition:border-color .3s ease}
-.entrance-open:hover{color:#7b4a53}
-.entrance-open:hover span{border-color:var(--wine)}
-.entrance-open:focus-visible{outline:0}
-.entrance-open:focus-visible span{border-bottom:2px solid var(--wine);padding-bottom:5px}
-.entrance-skip:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
-.entrance-skip{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:44px;padding:10px 14px;border:0;background:transparent;color:#80766b;font-size:11px;letter-spacing:.04em;transition:opacity .25s ease,color .3s ease}
+.entrance-wash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 8% 10%,#fff2d9ad,transparent 60%),radial-gradient(ellipse at 100% 95%,#b9777240,transparent 65%),linear-gradient(135deg,#e9d9c9 0%,#e4c9c1 57%,#d9c1af 100%);transition:opacity .8s ease .15s}
+.entrance-wash:before{content:'';position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 23%,#fff9ec26 24%,#fff9ec0d 37%,transparent 38%,transparent 45%,#fff9ec30 46%,#fff9ec08 58%,transparent 59%);filter:blur(12px)}
+.entrance-layout{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:40px 28px 70px}
+.gate-architecture{position:relative;flex:none;width:min(72vw,450px);height:min(64svh,600px);perspective:1400px}
+.gate-arch{position:absolute;inset:-9px;border:8px solid #ecddc9;border-radius:50% 50% 0 0 / 35% 35% 0 0;box-shadow:0 0 0 1px #bda48a,0 20px 42px #673b3826,inset 0 2px 8px #84604926;transition:opacity .65s ease .25s;pointer-events:none}
+.gate-leaf{position:absolute;inset-block:0;width:50%;backface-visibility:hidden;overflow:hidden;pointer-events:none;box-shadow:inset 0 0 16px #8c6f4912;transition:transform 1.05s cubic-bezier(.25,.1,.2,1),filter 1.05s ease;will-change:transform}
+.gate-left{left:0;border-top-left-radius:100% 35%;transform-origin:left center;transform:rotateY(0deg);background:linear-gradient(90deg,#deceb6 0%,#f0e4d1 9%,#f4eadb 55%,#ecdfca 100%)}
+.gate-right{right:0;border-top-right-radius:100% 35%;transform-origin:right center;transform:rotateY(0deg);background:linear-gradient(90deg,#ecdfca 0%,#f4eadb 45%,#f0e4d1 91%,#deceb6 100%)}
+.gate-architecture:after{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(to bottom,#b29a7880 0%,#b29a7880 calc(43% - 80px),transparent calc(43% - 59px),transparent calc(43% + 59px),#b29a7880 calc(43% + 80px),#b29a7880 100%);transition:opacity .2s ease;pointer-events:none}
+.gate-monogram{position:absolute;top:43%;left:50%;width:116px;height:auto;transform:translate(-50%,-50%);opacity:1;transition:opacity .2s ease,transform .45s ease;pointer-events:none}
+.gate-pull{position:absolute;top:61%;width:5px;height:44px;border-radius:3px;background:linear-gradient(90deg,#92704b,#d4b68a 45%,#a18054);box-shadow:2px 3px 4px #71503835}
+.gate-left .gate-pull{right:15px}.gate-right .gate-pull{left:15px}
+.gate-trigger{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:0;border-radius:50% 50% 0 0 / 35% 35% 0 0;background:transparent;touch-action:manipulation;cursor:pointer}
+.gate-trigger:focus-visible{outline:2px solid var(--wine);outline-offset:14px}
+.entrance-open{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:20px;min-width:238px;min-height:56px;padding:15px 25px;border:1px solid #532e3a;border-radius:30px;background:#603443;color:#fff6e7;font-size:14px;font-weight:500;letter-spacing:.025em;box-shadow:0 7px 18px #643b3c26;touch-action:manipulation;transition:background .25s ease,box-shadow .25s ease,transform .25s ease,opacity .25s ease}
+.entrance-open svg{flex:none;transition:transform .25s ease}
+.entrance-open:hover{background:#4e2937;box-shadow:0 9px 22px #643b3c38}
+.entrance-open:hover svg{transform:translateX(3px)}
+.entrance-open:active{transform:translateY(2px);box-shadow:0 3px 8px #643b3c26}
+.entrance-open:focus-visible{outline:2px solid #fff7e9;outline-offset:4px}
+.entrance-skip{position:absolute;z-index:2;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:44px;padding:10px 14px;border:0;background:transparent;color:#70584f;font-size:11px;letter-spacing:.04em;touch-action:manipulation;transition:opacity .2s ease,color .25s ease}
 .entrance-skip:hover{color:var(--wine)}
+.entrance-skip:focus-visible{outline:1px solid var(--wine);outline-offset:4px}
 .wedding-entrance.is-opening{opacity:0;pointer-events:none}
 .is-opening .gate-monogram{opacity:0;transform:translate(-50%,-50%) scale(.97)}
 .is-opening .entrance-wash{opacity:0}
 .is-opening .gate-left{transform:rotateY(-102deg);filter:brightness(.94)}
 .is-opening .gate-right{transform:rotateY(102deg);filter:brightness(.94)}
-.is-opening .gate-architecture:after,.is-opening .gate-arch,.is-opening .entrance-open,.is-opening .entrance-skip{opacity:0}
+.is-opening .gate-architecture:after,.is-opening .gate-arch,.is-opening .entrance-skip{opacity:0}
+.is-opening .entrance-open{opacity:0;transition:opacity .25s ease .4s}
 @media(max-width:760px){
-  .entrance-layout{padding:32px 28px 64px;gap:20px}
-  .gate-architecture{width:min(calc(100vw - 80px),340px);height:min(64svh,580px);perspective:1100px}
-  .gate-monogram{width:88px}
-  .entrance-open{font-size:12px}
+  .entrance-layout{padding:36px 28px 72px;gap:30px}
+  .gate-architecture{width:min(calc(100vw - 90px),340px);height:min(61svh,550px);perspective:1100px}
+  .gate-monogram{width:98px}
+  .gate-pull{height:36px;width:4px}.gate-left .gate-pull{right:12px}.gate-right .gate-pull{left:12px}
+  .entrance-open{min-width:224px;min-height:54px;font-size:13px}
 }
 @media(max-height:500px){
-  .entrance-layout{padding:18px 24px 44px;gap:9px}
-  .gate-architecture{width:min(48vw,280px);height:64svh}
-  .gate-monogram{width:68px}
-  .entrance-open{min-height:44px;padding-top:7px;padding-bottom:7px;font-size:11px}
+  .entrance-layout{padding:16px 24px 42px;gap:20px}
+  .gate-architecture{width:min(48vw,270px);height:57svh}
+  .gate-monogram{width:65px}.gate-pull{height:22px;top:69%}
+  .entrance-open{min-width:210px;min-height:46px;padding:11px 20px;font-size:12px}
   .entrance-skip{bottom:0;font-size:10px}
 }
 

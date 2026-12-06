@@ -16,23 +16,24 @@
   <link rel="icon" href="assets/brand/rj-monogram.png" type="image/png">
   <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/sunset-together.jpeg" as="image">
-  <link rel="stylesheet" href="styles.css?v=20261206-ivory">
-  <script src="app.js?v=20261206-ivory" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261206-warm-door">
+  <script src="app.js?v=20261206-warm-door" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to the invitation</a>
   <dialog class="wedding-entrance" id="wedding-entrance" aria-labelledby="entrance-title" aria-describedby="entrance-description">
     <div class="entrance-wash" aria-hidden="true"></div>
     <h2 class="entrance-accessible" id="entrance-title">Raj & Juhi’s wedding invitation</h2>
-    <p class="entrance-accessible" id="entrance-description">Open the doors to our celebration, or skip the entrance.</p>
+    <p class="entrance-accessible" id="entrance-description">Tap the doors or choose Enter our celebration to open the invitation. You can also skip the entrance.</p>
     <div class="entrance-layout">
-      <div class="gate-architecture" aria-hidden="true">
-        <div class="gate-arch"></div>
-        <div class="gate-leaf gate-left"></div>
-        <div class="gate-leaf gate-right"></div>
+      <div class="gate-architecture">
+        <div class="gate-arch" aria-hidden="true"></div>
+        <div class="gate-leaf gate-left" aria-hidden="true"><span class="gate-pull"></span></div>
+        <div class="gate-leaf gate-right" aria-hidden="true"><span class="gate-pull"></span></div>
         <img class="gate-monogram" src="assets/brand/rj-monogram.png" alt="" width="1312" height="1199">
+        <button class="gate-trigger" id="open-doors" type="button" aria-label="Open the doors"></button>
       </div>
-      <button class="entrance-open" id="open-invitation" type="button" autofocus><span>Open invitation</span></button>
+      <button class="entrance-open" id="open-invitation" type="button" autofocus><span id="entrance-button-label">Enter our celebration</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <button class="entrance-skip" id="skip-entrance" type="button">Skip entrance</button>
   </dialog>

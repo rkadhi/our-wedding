@@ -16,23 +16,33 @@
   <link rel="icon" href="assets/brand/rj-monogram.png" type="image/png">
   <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/sunset-together.jpeg" as="image">
-  <link rel="stylesheet" href="styles.css?v=20261206-monogram">
-  <script src="app.js?v=20261206-monogram" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261206-gates">
+  <script src="app.js?v=20261206-gates" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to the invitation</a>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Raj and Juhi, home"><img class="brand-logo" src="assets/brand/rj-monogram.png" alt="R and J monogram" width="1312" height="1199"></a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#our-date">The date</a><a href="#our-story">Our story</a><a href="#celebrations">Celebrations</a><a href="#moments">Our photos</a><a href="#venue">The venue</a>
-    </nav>
-    <span class="header-date">16 January 2027</span>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu <span class="menu-lines" aria-hidden="true"></span></button>
-  </header>
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-    <a href="#our-date">The date</a><a href="#our-story">Our story</a><a href="#celebrations">Celebrations</a><a href="#moments">Our photos</a><a href="#venue">The venue</a>
-  </nav>
-  <main id="main">
+  <dialog class="wedding-entrance" id="wedding-entrance" aria-labelledby="entrance-title" aria-describedby="entrance-description">
+    <div class="entrance-wash" aria-hidden="true"></div>
+    <div class="gate-architecture" aria-hidden="true">
+      <div class="gate-arch"></div>
+      <div class="gate-pillar gate-pillar-left"></div>
+      <div class="gate-pillar gate-pillar-right"></div>
+      <div class="gate-leaf gate-left"><span class="gate-inset"></span><span class="gate-lower-panel"></span><span class="gate-handle"></span><span class="gate-rosette">✦</span></div>
+      <div class="gate-leaf gate-right"><span class="gate-inset"></span><span class="gate-lower-panel"></span><span class="gate-handle"></span><span class="gate-rosette">✦</span></div>
+      <div class="gate-threshold"></div>
+    </div>
+    <div class="entrance-copy">
+      <p class="entrance-kicker">A celebration of love</p>
+      <span class="entrance-seal"><img src="assets/brand/rj-monogram.png" alt="R and J wedding monogram" width="1312" height="1199"></span>
+      <h2 id="entrance-title">Raj <em>&</em> Juhi</h2>
+      <p class="entrance-date">15–16 January 2027</p>
+      <p class="entrance-description" id="entrance-description">Our hearts are full.<br>Our doors are open to you.</p>
+      <button class="entrance-open" id="open-invitation" type="button" autofocus>Open our invitation</button>
+      <p class="entrance-hint" aria-hidden="true">A little forever awaits</p>
+    </div>
+    <button class="entrance-skip" id="skip-entrance" type="button">Skip entrance</button>
+  </dialog>
+  <main id="main" tabindex="-1">
     <section class="arrival-countdown" aria-labelledby="countdown-heading">
       <div class="countdown-intro">
         <p class="eyebrow" id="countdown-heading">Until our forever begins</p>

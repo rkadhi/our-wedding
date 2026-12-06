@@ -6,11 +6,11 @@ An original static wedding invitation for 15–16 January 2027. The production f
 
 - Six selected personal photographs in `assets/photos`, preserved byte-for-byte from the new uploads. Each appears once on the page; all six open in the same accessible full-resolution viewer.
 - The earlier D21 pre-wedding set is removed from the current site and current branch so the couple can reserve those pictures for their separate countdown plans. Git history is not rewritten.
-- Immediate photo entrance; no full-screen gate or replay control.
-- A prominent countdown immediately below the header, calculated against the ceremony at 18:30 IST on 16 January 2027.
+- Full-screen arched double-door entrance with the R&J seal. The doors open on a keyboard-accessible button, then reveal the same single-page invitation. Skip and Escape dismiss immediately; direct section links bypass the entrance.
+- A prominent countdown at the very top of the invitation, calculated against the ceremony at 18:30 IST on 16 January 2027. There is no header, desktop navigation or mobile menu.
 - Animated date reveal, photographic story, six-function schedule, keyboard-accessible photo viewer, venue map and directions.
 - Video section, film navigation, player, selection controls and playback code removed at the couple’s request. The page loads no video.
-- An original transparent R&J monogram in the header, date seal, closing and footer.
+- An original transparent R&J monogram on the entrance gates, date seal, closing and footer.
 - No RSVP form, first-party analytics, backend, subscription, paid template, or API key.
 - The invitation text is original editorial copy. It does not invent a meeting date, proposal story or other biographical milestones.
 - The printed invitation was used for names, dates, function starts and venue. Its private contact/address details are not published.
@@ -60,4 +60,4 @@ Current references reviewed on 6 December 2026 informed the editorial type, cust
 
 ## Accessibility and behavior
 
-All main content and photos work without JavaScript. Motion respects `prefers-reduced-motion`; the date reveal has a keyboard button. The gallery supports Escape, previous/next controls, arrow keys and touch swipes. Calendar entries contain six verified start times; end times are not invented. Responsive layouts cover phone, tablet and desktop.
+All main content and photos work without JavaScript; the entrance dialog remains closed when JavaScript is unavailable. With JavaScript, native dialog contains focus until entry, then returns focus to the main invitation. Reduced motion skips the door rotation. Door motion also has a completion timeout. No session or persistent storage prevents guests from seeing the gate on a fresh visit. Motion respects `prefers-reduced-motion`; the date reveal has a keyboard button. The gallery supports Escape, previous/next controls, arrow keys and touch swipes. Calendar entries contain six verified start times; end times are not invented. Responsive layouts cover phone, tablet and desktop.

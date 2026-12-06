@@ -3,6 +3,41 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (selector) => document.querySelector(selector);
 
+  // A single-page invitation with an optional, keyboard-accessible gate entrance.
+  // Native dialog supplies focus containment. Without JS, it stays closed.
+  const entrance = $('#wedding-entrance');
+  const openInvitation = $('#open-invitation');
+  let entranceOpening = false;
+  let entranceTimeout;
+  function finishEntrance() {
+    window.clearTimeout(entranceTimeout);
+    if (entrance.open) entrance.close();
+    document.body.classList.remove('entrance-pending');
+    $('#main').focus({preventScroll: true});
+  }
+  function enterInvitation(immediately = false) {
+    if (immediately || reducedMotion.matches) {finishEntrance(); return;}
+    if (entranceOpening) return;
+    entranceOpening = true;
+    entrance.classList.add('is-opening');
+    openInvitation.setAttribute('aria-disabled', 'true');
+    openInvitation.textContent = 'Welcome to our forever';
+    entranceTimeout = window.setTimeout(finishEntrance, 1850);
+  }
+  openInvitation.addEventListener('click', () => enterInvitation());
+  $('#skip-entrance').addEventListener('click', () => enterInvitation(true));
+  entrance.addEventListener('cancel', event => {event.preventDefault(); enterInvitation(true);});
+  entrance.addEventListener('close', () => document.body.classList.remove('entrance-pending'));
+  entrance.addEventListener('transitionend', event => {
+    if (event.target === entrance && event.propertyName === 'opacity' && entranceOpening) finishEntrance();
+  });
+  if (typeof entrance.showModal === 'function' && (!location.hash || location.hash === '#top')) {
+    try {
+      entrance.showModal();
+      document.body.classList.add('entrance-pending');
+    } catch {document.body.classList.remove('entrance-pending');}
+  }
+
   // Progressive enhancement: every photograph and invitation detail is usable without JS.
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     document.body.classList.add('motion-ready');
@@ -16,25 +51,6 @@
     }, {threshold: 0.07, rootMargin: '0px 0px -15px 0px'});
     document.querySelectorAll('.reveal').forEach(el => reveals.observe(el));
   }
-
-  const menuButton = $('.menu-toggle');
-  const menu = $('#mobile-menu');
-  function closeMenu() {
-    menu.hidden = true;
-    menuButton.setAttribute('aria-expanded', 'false');
-  }
-  menuButton.addEventListener('click', () => {
-    const opening = menu.hidden;
-    menu.hidden = !opening;
-    menuButton.setAttribute('aria-expanded', String(opening));
-  });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !menu.hidden) {closeMenu(); menuButton.focus();}
-  });
-  document.addEventListener('click', event => {
-    if (!menu.hidden && !menu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
-  });
 
   const revealButton = $('#reveal-date');
   revealButton.hidden = false;

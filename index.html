@@ -13,26 +13,38 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rkadhi.github.io/our-wedding/">
   <title>Raj & Juhi · Our forever begins</title>
-  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/rj-monogram.png" type="image/png">
   <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/sunset-together.jpeg" as="image">
-  <link rel="stylesheet" href="styles.css?v=20261205-personal">
-  <script src="app.js?v=20261205-personal" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261206-monogram">
+  <script src="app.js?v=20261206-monogram" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the invitation</a>
   <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Raj and Juhi, home">R<span>&</span>J</a>
+    <a class="brand" href="#top" aria-label="Raj and Juhi, home"><img class="brand-logo" src="assets/brand/rj-monogram.png" alt="R and J monogram" width="1312" height="1199"></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#our-date">The date</a><a href="#our-story">Our story</a><a href="#celebrations">Celebrations</a><a href="#moments">Our photos</a><a href="#invitation-film">The film</a><a href="#venue">The venue</a>
+      <a href="#our-date">The date</a><a href="#our-story">Our story</a><a href="#celebrations">Celebrations</a><a href="#moments">Our photos</a><a href="#venue">The venue</a>
     </nav>
     <span class="header-date">16 January 2027</span>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu <span class="menu-lines" aria-hidden="true"></span></button>
   </header>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-    <a href="#our-date">The date</a><a href="#our-story">Our story</a><a href="#celebrations">Celebrations</a><a href="#moments">Our photos</a><a href="#invitation-film">The film</a><a href="#venue">The venue</a>
+    <a href="#our-date">The date</a><a href="#our-story">Our story</a><a href="#celebrations">Celebrations</a><a href="#moments">Our photos</a><a href="#venue">The venue</a>
   </nav>
   <main id="main">
+    <section class="arrival-countdown" aria-labelledby="countdown-heading">
+      <div class="countdown-intro">
+        <p class="eyebrow" id="countdown-heading">Until our forever begins</p>
+        <p class="count-note">Hast Melap · <time datetime="2027-01-16T18:30:00+05:30">16 January 2027 · 6:30 PM IST</time></p>
+      </div>
+      <div class="countdown" aria-label="Time until the wedding ceremony" aria-live="off">
+        <div><span id="count-days">—</span><small>Days</small></div><span class="count-divider" aria-hidden="true">:</span>
+        <div><span id="count-hours">—</span><small>Hours</small></div><span class="count-divider" aria-hidden="true">:</span>
+        <div><span id="count-minutes">—</span><small>Minutes</small></div><span class="count-divider" aria-hidden="true">:</span>
+        <div><span id="count-seconds">—</span><small>Seconds</small></div>
+      </div>
+    </section>
     <section class="hero sunset-hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow hero-enter">Together with our families</p>
@@ -72,22 +84,12 @@
             <p class="date-line">Raj & Juhi</p>
           </div>
           <button class="date-cover" id="reveal-date" type="button" aria-controls="date-paper" aria-expanded="false" hidden>
-            <span class="paper-monogram" aria-hidden="true">R<i>&</i>J</span>
+            <span class="paper-monogram" aria-hidden="true"><img src="assets/brand/rj-monogram.png" alt="" width="1312" height="1199" loading="lazy"></span>
             <span class="cover-word">Something<br><em>beautiful awaits.</em></span>
             <span class="cover-action">Touch to unfold our date</span>
           </button>
         </div>
         <p class="date-announcement" id="date-announcement" role="status">Our wedding · 16 January 2027</p>
-      </div>
-      <div class="countdown-wrap reveal">
-        <p class="eyebrow" id="countdown-heading">Until our forever begins</p>
-        <div class="countdown" aria-label="Time until the wedding ceremony">
-          <div><span id="count-days">43</span><small>Days</small></div><span class="count-divider" aria-hidden="true">:</span>
-          <div><span id="count-hours">00</span><small>Hours</small></div><span class="count-divider" aria-hidden="true">:</span>
-          <div><span id="count-minutes">00</span><small>Minutes</small></div><span class="count-divider" aria-hidden="true">:</span>
-          <div><span id="count-seconds">00</span><small>Seconds</small></div>
-        </div>
-        <p class="count-note">Hast Melap · 16 January · 6:30 PM IST</p>
       </div>
     </section>
 
@@ -134,34 +136,11 @@
 
     <section class="moments section-pad" id="moments" aria-labelledby="moments-title">
       <div class="gallery-heading reveal"><div><p class="eyebrow">Our favourite little moments</p><h2 id="moments-title">Simply, <em>us.</em></h2></div><p>Tap a photograph<br> and stay a little longer.</p></div>
-      <div class="photo-grid curated-gallery">
-        <a class="gallery-photo photo-link walking-photo reveal" href="assets/photos/hand-in-hand.jpeg" data-caption="Every step, together." aria-label="View us walking hand in hand"><img src="assets/photos/hand-in-hand.jpeg" alt="Raj and Juhi walking hand in hand in traditional clothes, smiling back at each other" width="1536" height="2048" loading="lazy" decoding="async"></a>
-        <a class="gallery-photo photo-link quiet-photo reveal" href="assets/photos/a-quiet-moment.jpeg" data-caption="A quiet moment, just ours." aria-label="View our close portrait"><img src="assets/photos/a-quiet-moment.jpeg" alt="Raj and Juhi with their foreheads touching and hands joined beneath red roses" width="1536" height="2048" loading="lazy" decoding="async"></a>
-        <a class="gallery-photo photo-link flowers-photo reveal" href="assets/photos/flowers-for-you.jpeg" data-caption="The moments we hold close." aria-label="View our bouquet photograph"><img src="assets/photos/flowers-for-you.jpeg" alt="Raj kneeling and holding a pink bouquet for Juhi as they smile at each other in front of a flower wall" width="1536" height="2048" loading="lazy" decoding="async"></a>
+      <div class="photo-grid varied-gallery">
+        <figure class="moment-card moment-garden reveal"><a class="gallery-photo photo-link" href="assets/photos/garden-evening.jpeg" data-caption="Together, in the little moments." aria-label="View our garden photograph"><img src="assets/photos/garden-evening.jpeg" alt="Raj in a black checked polo and Juhi in navy, smiling together in a garden at night" width="1536" height="2048" loading="lazy" decoding="async"></a><figcaption>Together, in the little moments.</figcaption></figure>
+        <figure class="moment-card moment-close reveal"><a class="gallery-photo photo-link" href="assets/photos/a-quiet-moment.jpeg" data-caption="A quiet moment, just ours." aria-label="View our close portrait"><img src="assets/photos/a-quiet-moment.jpeg" alt="Raj and Juhi with their foreheads touching and hands joined beneath red roses" width="1536" height="2048" loading="lazy" decoding="async"></a><figcaption>A quiet moment, just ours.</figcaption></figure>
+        <figure class="moment-card moment-smiles reveal"><a class="gallery-photo photo-link" href="assets/photos/everyday-smiles.jpeg" data-caption="Our favourite kind of ordinary." aria-label="View our everyday selfie"><img src="assets/photos/everyday-smiles.jpeg" alt="Juhi and Raj smiling for a close selfie outdoors in mauve and pale pink clothes" width="1152" height="2048" loading="lazy" decoding="async"></a><figcaption>Our favourite kind of ordinary.</figcaption></figure>
       </div>
-    </section>
-
-    <section class="film-section section-pad" id="invitation-film" aria-labelledby="film-title">
-      <div class="film-copy reveal">
-        <p class="eyebrow">A celebration in motion</p>
-        <h2 id="film-title">A little film.<br><em>A forever feeling.</em></h2>
-        <p>A little light, a little wonder, and an invitation from our hearts to yours.</p>
-        <div class="film-choices" role="group" aria-label="Choose an invitation film">
-          <button class="film-option" type="button" data-film="royal" aria-controls="invitation-video" aria-pressed="true"><span>The full invitation</span><small class="film-selected">Selected</small></button>
-          <button class="film-option" type="button" data-film="short" aria-controls="invitation-video" aria-pressed="false"><span>The short invitation</span><small class="film-selected" hidden>Selected</small></button>
-          <button class="film-option" type="button" data-film="golden" aria-controls="invitation-video" aria-pressed="false"><span>The golden-hour edit</span><small class="film-selected" hidden>Selected</small></button>
-        </div>
-        <a class="text-link film-download" id="download-film" href="assets/film/royal-romance.mp4" download="Raj-Juhi-Full-Invitation.mp4">Download this film</a>
-      </div>
-      <figure class="film-stage reveal">
-        <div class="film-player">
-          <video id="invitation-video" controls playsinline preload="none" poster="assets/film/poster.jpg" src="assets/film/royal-romance.mp4" aria-label="The full invitation — Raj and Juhi wedding film" aria-describedby="film-description">
-            <a id="film-fallback" href="assets/film/royal-romance.mp4">Download the invitation film</a>
-          </video>
-        </div>
-        <figcaption class="film-caption"><h3 id="film-current-title">The full invitation</h3><p id="film-description">A little journey into the days we can’t wait to share with you.</p></figcaption>
-        <p class="screen-reader-only" id="film-selection-status" role="status">The full invitation is selected. Press play when you’re ready.</p>
-      </figure>
     </section>
 
     <section class="venue section-pad" id="venue" aria-labelledby="venue-title">
@@ -169,9 +148,9 @@
       <div class="venue-map reveal"><iframe title="King Water Park and Resort on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3703.652995371995!2d70.6869535!3d21.8323343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959ca3105faaaab:0xe5fdeff4640f1152!2sking+water+park!5e0!3m2!1sen!2sin!4v1782586921038!5m2!1sen!2sin" allowfullscreen></iframe><p>Near Virpur · Gujarat</p><a href="https://maps.app.goo.gl/T4GUv7cP3cXpvJ1g9?g_st=aw" target="_blank" rel="noopener noreferrer">Open the venue in Google Maps</a></div>
     </section>
 
-    <section class="closing section-pad" aria-labelledby="closing-title"><p class="eyebrow reveal">Your presence will make it beautiful</p><h2 id="closing-title" class="reveal">See you at<br><em>the beginning of forever.</em></h2><p class="closing-signature reveal">With love, Raj & Juhi</p><p class="closing-gujarati reveal" lang="gu">સ્નેહભર્યું આમંત્રણ</p><button class="text-link reveal" type="button" id="share-invitation">Share our invitation</button><p class="share-status" id="share-status" role="status"></p></section>
+    <section class="closing section-pad" aria-labelledby="closing-title"><img class="closing-monogram reveal" src="assets/brand/rj-monogram.png" alt="R and J wedding monogram" width="1312" height="1199" loading="lazy"><p class="eyebrow reveal">Your presence will make it beautiful</p><h2 id="closing-title" class="reveal">See you at<br><em>the beginning of forever.</em></h2><p class="closing-signature reveal">With love, Raj & Juhi</p><p class="closing-gujarati reveal" lang="gu">સ્નેહભર્યું આમંત્રણ</p><button class="text-link reveal" type="button" id="share-invitation">Share our invitation</button><p class="share-status" id="share-status" role="status"></p></section>
   </main>
-  <footer class="site-footer"><a class="brand" href="#top" aria-label="Back to top">R<span>&</span>J</a><p>15–16 January 2027</p><p>Made for our favourite people.</p></footer>
+  <footer class="site-footer"><a class="brand" href="#top" aria-label="Back to top"><img class="brand-logo" src="assets/brand/rj-monogram.png" alt="R and J monogram" width="1312" height="1199" loading="lazy"></a><p>15–16 January 2027</p><p>Made for our favourite people.</p></footer>
   <dialog class="lightbox" id="lightbox" aria-label="Wedding photographs"><div class="lightbox-toolbar"><p id="photo-position"></p><button type="button" id="close-lightbox">Close <span aria-hidden="true">×</span></button></div><div class="lightbox-image-wrap"><img id="lightbox-image" alt=""></div><div class="lightbox-bottom"><button type="button" id="previous-photo">Previous</button><p id="photo-caption"></p><button type="button" id="next-photo">Next</button></div></dialog>
 </body>
 </html>

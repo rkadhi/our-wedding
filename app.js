@@ -106,40 +106,6 @@
     }, {passive: true});
   }
 
-  // A film changes only after an explicit selection. Playback is always guest-controlled.
-  const filmPlayer = $('#invitation-video');
-  if (filmPlayer) {
-    const filmChoices = {
-      royal: {file: 'royal-romance.mp4', title: 'The full invitation', description: 'A little journey into the days we can’t wait to share with you.', download: 'Raj-Juhi-Full-Invitation.mp4'},
-      short: {file: 'save-the-date.mp4', title: 'The short invitation', description: 'A small keepsake of our biggest day.', download: 'Raj-Juhi-Short-Invitation.mp4'},
-      golden: {file: 'golden-evening.mp4', title: 'The golden-hour edit', description: 'Our invitation, wrapped in the warmth of evening light.', download: 'Raj-Juhi-Golden-Hour-Invitation.mp4'}
-    };
-    let selectedFilm = 'royal';
-    const filmButtons = Array.from(document.querySelectorAll('[data-film]'));
-    filmButtons.forEach(button => button.addEventListener('click', () => {
-      const key = button.dataset.film;
-      const film = filmChoices[key];
-      if (!film || key === selectedFilm) return;
-      filmPlayer.pause();
-      selectedFilm = key;
-      const source = 'assets/film/' + film.file;
-      filmPlayer.src = source;
-      filmPlayer.load();
-      filmPlayer.setAttribute('aria-label', film.title + ' — Raj and Juhi wedding film');
-      $('#film-current-title').textContent = film.title;
-      $('#film-description').textContent = film.description;
-      $('#download-film').href = source;
-      $('#download-film').download = film.download;
-      $('#film-fallback').href = source;
-      filmButtons.forEach(option => {
-        const active = option.dataset.film === key;
-        option.setAttribute('aria-pressed', String(active));
-        option.querySelector('.film-selected').hidden = !active;
-      });
-      $('#film-selection-status').textContent = film.title + ' is selected. Press play when you’re ready.';
-    }));
-  }
-
   const venueAddress = 'King Water Park & Resort, Virpur–Junagadh Highway, Taluka Jetpur, Rajkot district, Gujarat, India';
   async function copyText(text, statusElement, successText) {
     try {

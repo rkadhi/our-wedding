@@ -26,7 +26,6 @@
     entranceTimeout = window.setTimeout(finishEntrance, 1350);
   }
   entranceControls.forEach(control => control.addEventListener('click', () => enterInvitation()));
-  $('#skip-entrance').addEventListener('click', () => enterInvitation(true));
   entrance.addEventListener('cancel', event => {event.preventDefault(); enterInvitation(true);});
   entrance.addEventListener('close', () => document.body.classList.remove('entrance-pending'));
   entrance.addEventListener('transitionend', event => {

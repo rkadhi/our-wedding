@@ -158,3 +158,142 @@ main:focus{outline:none}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}
+
+.function-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(14px, 2.5vw, 32px);
+  max-width: 1200px;
+  margin: clamp(36px, 5vw, 64px) auto 0;
+}
+
+.function-card {
+  --function-accent: #794455;
+  --function-art-position: top;
+  border: 1px solid #d7c8b7;
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 8px 25px #532e3a0c;
+  text-align: left;
+}
+
+.function-haldi {
+  --function-accent: #28615c;
+  --function-art-position: center;
+}
+
+.function-wedding {
+  --function-accent: #845036;
+  --function-art-position: bottom;
+}
+
+.function-art {
+  position: relative;
+  aspect-ratio: 2;
+  overflow: hidden;
+  border-radius: 7px 7px 0 0;
+  background: #dbc8b3;
+}
+
+.function-art::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: url('assets/celebrations/function-scenes.webp') center var(--function-art-position) / 100% 300% no-repeat;
+  transform: scale(1.02);
+  transition: transform 1s var(--ease);
+}
+
+.function-card:is(:hover, :focus-within) .function-art::before {
+  transform: scale(1.08);
+}
+
+.function-card.is-visible .function-art::before {
+  animation: function-art-arrival 1.7s var(--ease);
+}
+
+@keyframes function-art-arrival {
+  from {transform: scale(1.12)}
+}
+
+.function-copy {
+  padding: clamp(16px, 2.2vw, 28px);
+}
+
+.function-copy .eyebrow {
+  color: var(--function-accent);
+  letter-spacing: .13em;
+  font-weight: 700;
+}
+
+.function-copy h3 {
+  margin-top: 8px;
+  color: var(--wine);
+  font-size: clamp(31px, 3.3vw, 52px);
+  line-height: 1;
+}
+
+.function-gujarati {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.function-copy time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 20px;
+  padding: 13px 0;
+  border-block: 1px solid #e0d4c5;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.function-copy time strong {
+  color: var(--function-accent);
+  font-size: 16px;
+}
+
+.function-copy summary {
+  min-height: 44px;
+  padding: 12px 0 8px;
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.function-copy details p,
+.function-copy details a {
+  font-size: 13px;
+}
+
+.function-copy details p {
+  color: var(--muted);
+}
+
+.function-copy details a {
+  display: inline-block;
+  margin-top: 5px;
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .function-cards {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 460px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .function-art::before,
+  .function-card:is(:hover, :focus-within) .function-art::before {
+    transform: none;
+  }
+}

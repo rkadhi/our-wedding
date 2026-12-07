@@ -162,7 +162,6 @@ main:focus{outline:none}
 .function-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
   gap: clamp(14px, 2.5vw, 32px);
 }
 
@@ -186,6 +185,8 @@ main:focus{outline:none}
   --function-accent: #794455;
   --function-art-image: url('assets/celebrations/function-scenes.webp');
   --function-art-position: top;
+  display: flex;
+  flex-direction: column;
   border: 1px solid #d7c8b7;
   border-radius: 8px;
   background: var(--white);
@@ -240,7 +241,7 @@ main:focus{outline:none}
   transition: transform 1s var(--ease);
 }
 
-.function-card:is(:hover, :focus-within) .function-art::before {
+.function-card:hover .function-art::before {
   transform: scale(1.08);
 }
 
@@ -253,6 +254,9 @@ main:focus{outline:none}
 }
 
 .function-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: clamp(16px, 2.2vw, 28px);
 }
 
@@ -270,7 +274,7 @@ main:focus{outline:none}
 }
 
 .function-gujarati {
-  margin-top: 8px;
+  margin: 8px 0 20px;
   color: var(--muted);
   font-size: 14px;
 }
@@ -281,9 +285,9 @@ main:focus{outline:none}
   align-items: baseline;
   justify-content: space-between;
   gap: 4px 12px;
-  margin-top: 20px;
-  padding: 13px 0;
-  border-block: 1px solid #e0d4c5;
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid #e0d4c5;
   color: var(--ink);
   font-size: 14px;
 }
@@ -293,45 +297,34 @@ main:focus{outline:none}
   font-size: 16px;
 }
 
-.function-copy summary {
-  min-height: 44px;
-  padding: 12px 0 8px;
-  color: var(--wine);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.function-copy details p,
-.function-copy details a {
-  font-size: 13px;
-}
-
-.function-copy details p {
-  color: var(--muted);
-}
-
-.function-copy details a {
-  display: inline-block;
-  margin-top: 5px;
-  color: var(--wine);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.function-cards:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
 }
 
 @media (max-width: 760px) {
-  .function-cards {
-    grid-template-columns: minmax(0, 1fr);
+  .function-day {
+    max-width: 620px;
   }
 
-  .function-day {
-    max-width: 460px;
+  .function-cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82%, 340px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 10px;
+  }
+
+  .function-card {
+    scroll-snap-align: start;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .function-art::before,
-  .function-card:is(:hover, :focus-within) .function-art::before {
+  .function-card:hover .function-art::before {
     transform: none;
   }
 }

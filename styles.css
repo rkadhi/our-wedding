@@ -127,7 +127,7 @@ main:focus{outline:none}
 .entrance-wash{position:absolute;inset:0;pointer-events:none;background:#e7d5c2;transition:opacity .8s ease .15s}
 .entrance-scene{position:absolute;inset:0;display:block;pointer-events:none}
 .entrance-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
-.entrance-layout{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:36px 28px 40px}
+.entrance-layout{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 28px 40px}
 .gate-architecture{position:relative;flex:none;width:min(72vw,450px);height:min(64svh,600px);perspective:1400px}
 .gate-arch{position:absolute;inset:-9px;border:8px solid #ecddc9;border-radius:50% 50% 0 0 / 35% 35% 0 0;box-shadow:0 0 0 1px #bda48a,0 20px 42px #673b3826,inset 0 2px 8px #84604926;transition:opacity .65s ease .25s;pointer-events:none}
 .gate-leaf{position:absolute;inset-block:0;width:50%;backface-visibility:hidden;overflow:hidden;pointer-events:none;box-shadow:inset 0 0 16px #8c6f4912;transition:transform 1.05s cubic-bezier(.25,.1,.2,1),filter 1.05s ease;will-change:transform}
@@ -139,31 +139,22 @@ main:focus{outline:none}
 .gate-left .gate-pull{right:15px}.gate-right .gate-pull{left:15px}
 .gate-trigger{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:0;border-radius:50% 50% 0 0 / 35% 35% 0 0;background:transparent;touch-action:manipulation;cursor:pointer}
 .gate-trigger:focus-visible{outline:2px solid var(--wine);outline-offset:14px}
-.entrance-open{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:20px;min-width:238px;min-height:56px;padding:15px 25px;border:1px solid #532e3a;border-radius:30px;background:#603443;color:#fff6e7;font-size:14px;font-weight:500;letter-spacing:.025em;box-shadow:0 7px 18px #643b3c26;touch-action:manipulation;transition:background .25s ease,box-shadow .25s ease,transform .25s ease,opacity .25s ease}
-.entrance-open svg{flex:none;transition:transform .25s ease}
-.entrance-open:hover{background:#4e2937;box-shadow:0 9px 22px #643b3c38}
-.entrance-open:hover svg{transform:translateX(3px)}
-.entrance-open:active{transform:translateY(2px);box-shadow:0 3px 8px #643b3c26}
-.entrance-open:focus-visible{outline:2px solid #fff7e9;outline-offset:4px}
 .wedding-entrance.is-opening{opacity:0;pointer-events:none}
 .is-opening .gate-monogram{opacity:0;transform:translate(-50%,-50%) scale(.97)}
 .is-opening .entrance-wash{opacity:0}
 .is-opening .gate-left{transform:rotateY(-102deg);filter:brightness(.94)}
 .is-opening .gate-right{transform:rotateY(102deg);filter:brightness(.94)}
 .is-opening .gate-architecture:after,.is-opening .gate-arch{opacity:0}
-.is-opening .entrance-open{opacity:0;transition:opacity .25s ease .4s}
 @media(max-width:760px){
-  .entrance-layout{padding:32px 28px 38px;gap:30px}
+  .entrance-layout{padding:32px 28px 38px}
   .gate-architecture{width:min(calc(100vw - 90px),340px);height:min(61svh,550px);perspective:1100px}
   .gate-monogram{width:98px}
   .gate-pull{height:36px;width:4px}.gate-left .gate-pull{right:12px}.gate-right .gate-pull{left:12px}
-  .entrance-open{min-width:224px;min-height:54px;font-size:13px}
 }
 @media(max-height:500px){
-  .entrance-layout{padding:16px 24px 20px;gap:20px}
+  .entrance-layout{padding:16px 24px 20px}
   .gate-architecture{width:min(48vw,270px);height:57svh}
   .gate-monogram{width:65px}.gate-pull{height:22px;top:69%}
-  .entrance-open{min-width:210px;min-height:46px;padding:11px 20px;font-size:12px}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}

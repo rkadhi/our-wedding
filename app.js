@@ -6,8 +6,7 @@
   // A single-page invitation with an optional, keyboard-accessible gate entrance.
   // Native dialog supplies focus containment. Without JS, it stays closed.
   const entrance = $('#wedding-entrance');
-  const openInvitation = $('#open-invitation');
-  const entranceControls = [openInvitation, $('#open-doors')];
+  const openDoors = $('#open-doors');
   let entranceOpening = false;
   let entranceTimeout;
   function finishEntrance() {
@@ -21,11 +20,11 @@
     if (entranceOpening) return;
     entranceOpening = true;
     entrance.classList.add('is-opening');
-    entranceControls.forEach(control => control.setAttribute('aria-disabled', 'true'));
-    $('#entrance-button-label').textContent = 'Opening…';
+    openDoors.setAttribute('aria-disabled', 'true');
+    openDoors.setAttribute('aria-label', 'Opening the doors');
     entranceTimeout = window.setTimeout(finishEntrance, 1350);
   }
-  entranceControls.forEach(control => control.addEventListener('click', () => enterInvitation()));
+  openDoors.addEventListener('click', () => enterInvitation());
   entrance.addEventListener('cancel', event => {event.preventDefault(); enterInvitation(true);});
   entrance.addEventListener('close', () => document.body.classList.remove('entrance-pending'));
   entrance.addEventListener('transitionend', event => {

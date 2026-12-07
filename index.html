@@ -16,7 +16,7 @@
   <link rel="icon" href="assets/brand/rj-monogram.png" type="image/png">
   <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/sunset-together.jpeg" as="image">
-  <link rel="stylesheet" href="styles.css?v=20261207-inline-functions">
+  <link rel="stylesheet" href="styles.css?v=20261207-full-cover">
   <script src="app.js?v=20261207-doors" defer></script>
 </head>
 <body id="top">
@@ -41,32 +41,34 @@
     </div>
   </dialog>
   <main id="main" tabindex="-1">
-    <section class="arrival-countdown" aria-labelledby="countdown-heading">
-      <div class="countdown-intro">
-        <p class="eyebrow" id="countdown-heading">Until our forever begins</p>
-        <p class="count-note">Hast Melap · <time datetime="2027-01-16T18:30:00+05:30">16 January 2027 · 6:30 PM IST</time></p>
-      </div>
-      <div class="countdown" aria-label="Time until the wedding ceremony" aria-live="off">
-        <div><span id="count-days">—</span><small>Days</small></div><span class="count-divider" aria-hidden="true">:</span>
-        <div><span id="count-hours">—</span><small>Hours</small></div><span class="count-divider" aria-hidden="true">:</span>
-        <div><span id="count-minutes">—</span><small>Minutes</small></div><span class="count-divider" aria-hidden="true">:</span>
-        <div><span id="count-seconds">—</span><small>Seconds</small></div>
-      </div>
-    </section>
-    <section class="hero sunset-hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow hero-enter">Together with our families</p>
-        <h1 id="hero-title" class="hero-enter"><span>Raj</span><em>&</em><span>Juhi</span></h1>
-        <p class="hero-note hero-enter">A little invitation<br> to our forever.</p>
-        <a class="text-link hero-enter" href="#our-date">Unfold the celebration</a>
-        <div class="hero-details hero-enter"><span>15–16 January 2027</span><span>Gujarat, India</span></div>
-      </div>
-      <figure class="hero-media">
-        <a class="photo-link" href="assets/photos/sunset-together.jpeg" data-caption="Our favourite place is together." aria-label="View our sunset photograph"><img src="assets/photos/sunset-together.jpeg" alt="Raj and Juhi smiling together beside a lake under a golden sunset" width="1536" height="2048" fetchpriority="high" decoding="async"></a>
-        <figcaption>With you, every moment.</figcaption>
-      </figure>
-      <span class="hero-side-note" aria-hidden="true">Our wedding · Our favourite people · Our forever</span>
-    </section>
+    <div class="opening">
+      <section class="arrival-countdown" aria-labelledby="countdown-heading">
+        <div class="countdown-intro">
+          <p class="eyebrow" id="countdown-heading">Until our forever begins</p>
+          <p class="count-note">Hast Melap · <time datetime="2027-01-16T18:30:00+05:30">16 January 2027 · 6:30 PM IST</time></p>
+        </div>
+        <div class="countdown" aria-label="Time until the wedding ceremony" aria-live="off">
+          <div><span id="count-days">—</span><small>Days</small></div><span class="count-divider" aria-hidden="true">:</span>
+          <div><span id="count-hours">—</span><small>Hours</small></div><span class="count-divider" aria-hidden="true">:</span>
+          <div><span id="count-minutes">—</span><small>Minutes</small></div><span class="count-divider" aria-hidden="true">:</span>
+          <div><span id="count-seconds">—</span><small>Seconds</small></div>
+        </div>
+      </section>
+      <section class="hero sunset-hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow hero-enter">Together with our families</p>
+          <h1 id="hero-title" class="hero-enter"><span>Raj</span><em>&</em><span>Juhi</span></h1>
+          <p class="hero-note hero-enter">A little invitation<br> to our forever.</p>
+          <a class="text-link hero-enter" href="#our-date">Unfold the celebration</a>
+          <div class="hero-details hero-enter"><span>15–16 January 2027</span><span>Gujarat, India</span></div>
+        </div>
+        <figure class="hero-media">
+          <a class="photo-link" href="assets/photos/sunset-together.jpeg" data-caption="Our favourite place is together." aria-label="View our sunset photograph"><img src="assets/photos/sunset-together.jpeg" alt="Raj and Juhi smiling together beside a lake under a golden sunset" width="1536" height="2048" fetchpriority="high" decoding="async"></a>
+          <figcaption>With you, every moment.</figcaption>
+        </figure>
+        <span class="hero-side-note" aria-hidden="true">Our wedding · Our favourite people · Our forever</span>
+      </section>
+    </div>
 
     <section class="invitation section-pad" aria-labelledby="invitation-title">
       <p class="eyebrow reveal">With hearts full of love</p>

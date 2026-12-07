@@ -28,7 +28,6 @@
 .personal-story .story-pair{padding-top:65px}
 .personal-story .story-portrait img{aspect-ratio:3/4}
 .story-adventure{margin-top:42px}
-.story-adventure img{aspect-ratio:4/3;object-fit:contain;height:auto}
 .story-adventure figcaption{font:italic 24px var(--serif);color:var(--muted);margin-top:13px}
 @media(max-width:760px){
   .sunset-hero .hero-media img{object-position:50% 50%}

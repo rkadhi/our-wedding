@@ -28,6 +28,8 @@
 .personal-story .story-pair{padding-top:65px}
 .personal-story .story-portrait img{aspect-ratio:3/4}
 .story-adventure{margin-top:42px}
+.story-adventure .photo-link{overflow:hidden}
+.story-adventure img{transform:rotate(-2.75deg) scale(1.11);transform-origin:50% 75%}
 .story-adventure figcaption{font:italic 24px var(--serif);color:var(--muted);margin-top:13px}
 @media(max-width:760px){
   .sunset-hero .hero-media img{object-position:50% 50%}
@@ -179,8 +181,17 @@ main:focus{outline:none}
   text-align: left;
 }
 
-.function-day + .button {
-  margin-top: clamp(38px, 5vw, 58px);
+#toggle-function-autoplay {
+  min-height: 44px;
+  margin-top: 18px;
+}
+
+#toggle-function-autoplay + .function-day {
+  margin-top: 22px;
+}
+
+#toggle-function-autoplay[hidden] + .function-day {
+  margin-top: clamp(36px, 5vw, 64px);
 }
 
 .function-card {

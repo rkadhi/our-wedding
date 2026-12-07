@@ -51,6 +51,41 @@
     document.querySelectorAll('.reveal').forEach(el => reveals.observe(el));
   }
 
+  const functionAutoplay = $('#toggle-function-autoplay');
+  const mobileCards = window.matchMedia('(max-width: 760px)');
+  let autoplayPaused = false;
+  function updateAutoplayControl() {
+    functionAutoplay.hidden = !mobileCards.matches || reducedMotion.matches;
+    functionAutoplay.textContent = autoplayPaused ? 'Play cards' : 'Pause cards';
+  }
+  functionAutoplay.addEventListener('click', () => {
+    autoplayPaused = !autoplayPaused;
+    updateAutoplayControl();
+  });
+  mobileCards.addEventListener('change', updateAutoplayControl);
+  reducedMotion.addEventListener('change', updateAutoplayControl);
+  updateAutoplayControl();
+
+  document.querySelectorAll('.function-cards').forEach(row => {
+    let resumeAt = 0;
+    const delayAutoplay = () => {resumeAt = Date.now() + 10000;};
+    row.addEventListener('pointerdown', delayAutoplay, {passive: true});
+    row.addEventListener('wheel', delayAutoplay, {passive: true});
+    window.setInterval(() => {
+      if (functionAutoplay.hidden || autoplayPaused || document.hidden ||
+          row.matches(':focus-within') || Date.now() < resumeAt) return;
+      const {top, bottom, height} = row.getBoundingClientRect();
+      if (Math.min(bottom, window.innerHeight) - Math.max(top, 0) < height / 2) return;
+
+      const maxScroll = row.scrollWidth - row.clientWidth;
+      if (maxScroll <= 1) return;
+      const firstOffset = row.firstElementChild.offsetLeft;
+      const next = Array.from(row.children, card => Math.min(card.offsetLeft - firstOffset, maxScroll))
+        .find(left => left > row.scrollLeft + 2);
+      row.scrollTo({left: next ?? 0, behavior: 'smooth'});
+    }, 5000);
+  });
+
   const revealButton = $('#reveal-date');
   revealButton.hidden = false;
   $('#date-announcement').textContent = 'A small surprise, just for you.';

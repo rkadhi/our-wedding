@@ -121,11 +121,12 @@
         ceremonyCountdown.hidden = false;
         syncCountdown();
       }
-      revealButton.textContent = 'Shuffle again';
-      revealButton.removeAttribute('aria-disabled');
+      const transferFocus = document.activeElement === revealButton;
+      revealButton.hidden = true;
+      if (transferFocus) status.focus({preventScroll: true});
     }
     spin();
-  });
+  }, {once: true});
 
   const wedding = Date.parse('2027-01-16T18:30:00+05:30');
   function updateCountdown() {

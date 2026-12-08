@@ -17,8 +17,8 @@
   <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/sunset-together.jpeg" as="image">
   <link rel="preload" as="image" href="assets/entrance/carved-haveli-doors.webp">
-  <link rel="stylesheet" href="styles.css?v=20261209-reveal">
-  <script src="app.js?v=20261209-reveal" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261209-desk-calendar">
+  <script src="app.js?v=20261209-desk-calendar" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to the invitation</a>
@@ -81,7 +81,7 @@
             <label>Year<input readonly value="2027" tabindex="-1"></label>
           </div>
           <button class="calendar-action" id="reveal-date" type="button" aria-controls="calendar-fields ceremony-countdown" hidden>Reveal our date</button>
-          <p class="date-announcement" id="date-announcement" role="status"></p>
+          <p class="date-announcement" id="date-announcement" role="status" tabindex="-1"></p>
         </div>
       </div>
       <section class="arrival-countdown" id="ceremony-countdown" hidden aria-labelledby="countdown-heading">

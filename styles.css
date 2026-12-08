@@ -425,44 +425,62 @@ main:focus{outline:none}
 
 .varied-gallery .moment-together .gallery-photo { aspect-ratio: 4 / 3; }
 
+.date-experience { min-width: 0; width: 100%; }
 .calendar-reveal {
-  width: min(100%, 480px);
-  padding: clamp(20px, 4vw, 40px) clamp(12px, 3vw, 30px);
-  border: 1px solid var(--line);
-  background: var(--white);
+  width: min(100%, 460px);
   text-align: center;
+  padding: 18px 0 0;
 }
-.date-experience { min-width: 0; }
-.calendar-fields { display: grid; grid-template-columns: .7fr 1.5fr 1fr; gap: clamp(4px, 1vw, 12px); }
+.calendar-fields {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: .72fr 1.5fr 1fr;
+  padding: 0 6px 8px;
+  border-radius: 9px 9px 6px 6px;
+  background: linear-gradient(to bottom, var(--wine) 0 43px, #fbf8f1 43px);
+  box-shadow: 0 2px #c8beb0, 0 5px #f7f1e7, 0 6px #c9bdae, 0 16px 28px #59453219;
+}
+.calendar-fields::before, .calendar-fields::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  width: 8px;
+  height: 23px;
+  border: 2px solid #998775;
+  border-radius: 8px;
+  box-shadow: 0 2px 2px #29182045;
+}
+.calendar-fields::before { left: 13%; }
+.calendar-fields::after { right: 13%; }
 .calendar-fields label {
   min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: #eee8df;
-  padding-top: 6px;
-  color: var(--muted);
-  font: 600 11px/1.5 var(--sans);
-  letter-spacing: .1em;
+  padding-top: 16px;
+  color: #fff8ed;
+  font: 600 10px/18px var(--sans);
+  letter-spacing: .15em;
   text-transform: uppercase;
 }
 .calendar-fields input {
   display: block;
   width: 100%;
   min-width: 0;
-  margin-top: 6px;
-  padding: 14px 0;
+  margin-top: 16px;
+  min-height: clamp(72px, 9vw, 108px);
+  padding: 0;
   border: 0;
-  border-top: 1px solid var(--line);
   border-radius: 0;
-  background: var(--white);
+  background: transparent;
   color: var(--wine);
   text-align: center;
-  font: 500 clamp(17px, 2.6vw, 33px)/1.25 var(--serif);
-  font-variant-numeric: tabular-nums;
+  font: 500 clamp(24px, 3.3vw, 43px)/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
 }
-.calendar-action { margin-top: 26px; cursor: pointer; }
+.calendar-fields label + label input { border-left: 1px solid var(--line); }
+.calendar-action { margin-top: 30px; cursor: pointer; }
 .calendar-action[aria-disabled="true"] { cursor: progress; }
+.calendar-reveal .date-announcement { margin: 26px 0 0; }
 .calendar-reveal .date-announcement:empty { display: none; }
 
 .date-section .arrival-countdown {

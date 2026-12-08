@@ -87,11 +87,11 @@
 .gallery-heading>p{font-size:14px}
 @media(max-width:1100px) and (min-width:761px){.hero-copy h1{font-size:130px}.arrival-countdown{gap:20px}.arrival-countdown .countdown{gap:12px}.countdown-intro .eyebrow{font-size:12px}.arrival-countdown .count-note{font-size:12px}.moment-smiles{padding-top:110px}}
 @media(max-width:760px){
-  
+
   .brand-logo{width:76px;height:66px}
-  
-  
-  
+
+
+
   .arrival-countdown{display:flex;flex-direction:column;gap:18px;padding:20px 18px 23px;text-align:center}
   .countdown-intro .eyebrow{font-size:12px;letter-spacing:.13em}
   .arrival-countdown .count-note{font-size:12px;line-height:1.6;margin-top:5px}
@@ -133,14 +133,19 @@ main:focus{outline:none}
 .entrance-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
 .entrance-layout{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 28px 40px}
 .gate-architecture{position:relative;flex:none;width:min(72vw,450px);height:min(64svh,600px);perspective:1400px}
-.gate-arch{position:absolute;inset:-9px;border:8px solid #ecddc9;border-radius:50% 50% 0 0 / 35% 35% 0 0;box-shadow:0 0 0 1px #bda48a,0 20px 42px #673b3826,inset 0 2px 8px #84604926;transition:opacity .65s ease .25s;pointer-events:none}
+.gate-arch{position:absolute;inset:-9px;border:8px solid #e7cda9;border-radius:50% 50% 0 0 / 35% 35% 0 0;box-shadow:0 0 0 1px #a38155,0 0 0 4px #f4e7d1,0 0 0 5px #c2a273,0 18px 36px #67432935,inset 0 0 0 2px #ab8755;transition:opacity .65s ease .25s;pointer-events:none}
 .gate-leaf{position:absolute;inset-block:0;width:50%;backface-visibility:hidden;overflow:hidden;pointer-events:none;box-shadow:inset 0 0 16px #8c6f4912;transition:transform 1.05s cubic-bezier(.25,.1,.2,1),filter 1.05s ease;will-change:transform}
-.gate-left{left:0;border-top-left-radius:100% 35%;transform-origin:left center;transform:rotateY(0deg);background:linear-gradient(90deg,#deceb6 0%,#f0e4d1 9%,#f4eadb 55%,#ecdfca 100%)}
-.gate-right{right:0;border-top-right-radius:100% 35%;transform-origin:right center;transform:rotateY(0deg);background:linear-gradient(90deg,#ecdfca 0%,#f4eadb 45%,#f0e4d1 91%,#deceb6 100%)}
-.gate-architecture:after{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(to bottom,#b29a7880 0%,#b29a7880 calc(43% - 80px),transparent calc(43% - 59px),transparent calc(43% + 59px),#b29a7880 calc(43% + 80px),#b29a7880 100%);transition:opacity .2s ease;pointer-events:none}
-.gate-monogram{position:absolute;top:43%;left:50%;width:116px;height:auto;transform:translate(-50%,-50%);opacity:1;transition:opacity .2s ease,transform .45s ease;pointer-events:none}
-.gate-pull{position:absolute;top:61%;width:5px;height:44px;border-radius:3px;background:linear-gradient(90deg,#92704b,#d4b68a 45%,#a18054);box-shadow:2px 3px 4px #71503835}
-.gate-left .gate-pull{right:15px}.gate-right .gate-pull{left:15px}
+.gate-leaf {
+  background-color: #eddfc9;
+  background-image: url('assets/entrance/carved-haveli-doors.webp');
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+}
+.gate-left{left:0;border-top-left-radius:100% 35%;transform-origin:left center;transform:rotateY(0deg);background-position:left center}
+.gate-right{right:0;border-top-right-radius:100% 35%;transform-origin:right center;transform:rotateY(0deg);background-position:right center}
+.gate-monogram{position:absolute;top:39%;left:50%;width:132px;height:auto;padding:8px 10px;border:1px solid #af8956;border-radius:50%;background:radial-gradient(ellipse at 35% 20%,#fff6e5,#efddc0);box-shadow:0 0 0 2px #f8e9cb,0 0 0 3px #b49160,0 3px 7px #52341c40;transform:translate(-50%,-50%);opacity:1;transition:opacity .2s ease,transform .45s ease;pointer-events:none}
+
+
 .gate-trigger{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:0;border-radius:50% 50% 0 0 / 35% 35% 0 0;background:transparent;touch-action:manipulation;cursor:pointer}
 .gate-trigger:focus-visible{outline:2px solid var(--wine);outline-offset:14px}
 .wedding-entrance.is-opening{opacity:0;pointer-events:none}
@@ -148,17 +153,17 @@ main:focus{outline:none}
 .is-opening .entrance-wash{opacity:0}
 .is-opening .gate-left{transform:rotateY(-102deg);filter:brightness(.94)}
 .is-opening .gate-right{transform:rotateY(102deg);filter:brightness(.94)}
-.is-opening .gate-architecture:after,.is-opening .gate-arch{opacity:0}
+.is-opening .gate-arch{opacity:0}
 @media(max-width:760px){
   .entrance-layout{padding:32px 28px 38px}
   .gate-architecture{width:min(calc(100vw - 90px),340px);height:min(61svh,550px);perspective:1100px}
-  .gate-monogram{width:98px}
-  .gate-pull{height:36px;width:4px}.gate-left .gate-pull{right:12px}.gate-right .gate-pull{left:12px}
+  .gate-monogram{width:110px}
+
 }
 @media(max-height:500px){
   .entrance-layout{padding:16px 24px 20px}
   .gate-architecture{width:min(48vw,270px);height:57svh}
-  .gate-monogram{width:65px}.gate-pull{height:22px;top:69%}
+  .gate-monogram{width:72px;padding:4px 6px}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}

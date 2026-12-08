@@ -117,6 +117,10 @@
         return;
       }
       status.textContent = 'Saturday, ' + finalDate.join(' ') + '.';
+      if (ceremonyCountdown.hidden) {
+        ceremonyCountdown.hidden = false;
+        syncCountdown();
+      }
       revealButton.textContent = 'Shuffle again';
       revealButton.removeAttribute('aria-disabled');
     }
@@ -130,12 +134,15 @@
     Object.entries(values).forEach(([name, value]) => {$('#count-' + name).textContent = String(value).padStart(2, '0');});
     if (!total) $('#countdown-heading').textContent = 'Our forever has begun';
   }
-  updateCountdown();
-  let countdownTimer = window.setInterval(updateCountdown, 1000);
-  document.addEventListener('visibilitychange', () => {
+  const ceremonyCountdown = $('#ceremony-countdown');
+  let countdownTimer;
+  function syncCountdown() {
     window.clearInterval(countdownTimer);
-    if (!document.hidden) {updateCountdown(); countdownTimer = window.setInterval(updateCountdown, 1000);}
-  });
+    if (ceremonyCountdown.hidden || document.hidden) return;
+    updateCountdown();
+    countdownTimer = window.setInterval(updateCountdown, 1000);
+  }
+  document.addEventListener('visibilitychange', syncCountdown);
 
   // Original photographs open at their full uploaded resolution.
   const gallery = Array.from(document.querySelectorAll('.photo-link'));

@@ -62,7 +62,7 @@
 .arrival-countdown .countdown>div>span{font-size:48px;line-height:.96;font-weight:500;letter-spacing:-.025em}
 .arrival-countdown .countdown small{font-size:12px;margin-top:8px;letter-spacing:.1em;color:#66564e}
 .arrival-countdown .count-divider{font-size:25px;line-height:1;padding-top:5px;color:#9c7957}
-.opening{display:grid;grid-template-rows:auto 1fr;min-height:100vh;min-height:100dvh}
+.opening{display:grid;grid-template-rows:1fr;min-height:100vh;min-height:100dvh}
 .hero{min-height:680px;height:auto;max-height:none}
 .hero-copy{padding-top:32px;padding-bottom:55px}
 .hero-copy h1{font-size:clamp(108px,10.6vw,165px);margin-top:24px}
@@ -464,3 +464,12 @@ main:focus{outline:none}
 .calendar-action { margin-top: 26px; cursor: pointer; }
 .calendar-action[aria-disabled="true"] { cursor: progress; }
 .calendar-reveal .date-announcement:empty { display: none; }
+
+.date-section .arrival-countdown {
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  padding-inline: 0;
+}

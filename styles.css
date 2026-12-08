@@ -128,78 +128,56 @@ main:focus{outline:none}
 .wedding-entrance:not([open]){display:none}
 .wedding-entrance::backdrop{background:transparent}
 .entrance-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-/* Keep the moving leaves aligned with the illustrated doorway at every size. */
-.wedding-entrance {
-  background: #3a1919 url('assets/entrance/wedding-courtyard.webp') center / cover no-repeat;
-}
-.entrance-layout {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: max(100vw, 150vh);
-  width: max(100vw, 150dvh);
-  aspect-ratio: 3 / 2;
-  transform: translate(-50%, -50%);
-  background: url('assets/entrance/wedding-courtyard.webp') center / 100% 100% no-repeat;
-}
-.gate-architecture {
-  position: absolute;
-  left: 37.5%;
-  top: 23.14453125%;
-  width: 24.86979167%;
-  height: 54.98046875%;
-  background: radial-gradient(ellipse at 50% 70%, #80502b, #301a14 62%, #160d0b);
-  perspective: 1500px;
-}
+.entrance-wash{position:absolute;inset:0;pointer-events:none;background:#e7d5c2;transition:opacity .8s ease .15s}
+.entrance-scene{position:absolute;inset:0;display:block;pointer-events:none}
+.entrance-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+.entrance-layout{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 28px 40px}
+.gate-architecture{position:relative;flex:none;width:min(72vw,450px);height:min(64svh,600px);perspective:1400px}
+.gate-arch{position:absolute;inset:-9px;border:8px solid #e7cda9;border-radius:50% 50% 0 0 / 35% 35% 0 0;box-shadow:0 0 0 1px #a38155,0 0 0 4px #f4e7d1,0 0 0 5px #c2a273,0 18px 36px #67432935,inset 0 0 0 2px #ab8755;transition:opacity .65s ease .25s;pointer-events:none}
+.gate-leaf{position:absolute;inset-block:0;width:50%;backface-visibility:hidden;overflow:hidden;pointer-events:none;box-shadow:inset 0 0 16px #8c6f4912;transition:transform 1.05s cubic-bezier(.25,.1,.2,1),filter 1.05s ease;will-change:transform}
 .gate-leaf {
-  position: absolute;
-  inset-block: 0;
-  width: 50%;
-  background: url('assets/entrance/courtyard-leaves.webp') no-repeat;
+  background-color: #eddfc9;
+  background-image: url('assets/entrance/carved-haveli-doors.webp');
   background-size: 200% 100%;
-  backface-visibility: hidden;
-  transition: transform 1.05s cubic-bezier(.25,.1,.2,1), filter 1s ease;
+  background-repeat: no-repeat;
 }
-.gate-left { left: 0; background-position: left center; transform-origin: left center; }
-.gate-right { right: 0; background-position: right center; transform-origin: right center; }
-.gate-trigger {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-  touch-action: manipulation;
-}
+.gate-left{left:0;border-top-left-radius:100% 35%;transform-origin:left center;transform:rotateY(0deg);background-position:left center}
+.gate-right{right:0;border-top-right-radius:100% 35%;transform-origin:right center;transform:rotateY(0deg);background-position:right center}
+.gate-monogram{position:absolute;top:39%;left:50%;width:132px;height:auto;padding:8px 10px;border:1px solid #af8956;border-radius:50%;background:radial-gradient(ellipse at 35% 20%,#fff6e5,#efddc0);box-shadow:0 0 0 2px #f8e9cb,0 0 0 3px #b49160,0 3px 7px #52341c40;transform:translate(-50%,-50%);opacity:1;transition:opacity .2s ease,transform .45s ease;pointer-events:none}
+
+
+.gate-trigger{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:0;border-radius:50% 50% 0 0 / 35% 35% 0 0;background:transparent;touch-action:manipulation;cursor:pointer}
 .gate-trigger span {
   position: absolute;
-  bottom: 9%;
   left: 50%;
+  bottom: 9%;
   transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 6px 22px;
+  padding: 10px 20px;
   white-space: nowrap;
-  border: 1px solid #d4ac64;
-  border-radius: 30px;
-  background: #581c29;
-  color: #fff0cf;
-  font: 600 clamp(16px, 2.4vh, 22px) Georgia, serif;
-  box-shadow: 0 3px 12px #27120dc9;
+  border: 1px solid #af8956;
+  border-radius: 24px;
+  color: var(--wine);
+  background: #fff4df;
+  font: 600 17px Georgia, serif;
 }
-.gate-trigger:focus-visible { outline: none; }
-.gate-trigger:focus-visible span { outline: 2px solid #fff0cf; outline-offset: 3px; }
-.is-opening .gate-trigger { visibility: hidden; }
-.wedding-entrance.is-opening { opacity: 0; pointer-events: none; }
-.is-opening .gate-left { transform: rotateY(98deg); filter: brightness(.7); }
-.is-opening .gate-right { transform: rotateY(-98deg); filter: brightness(.7); }
-@media (min-aspect-ratio: 2/1) {
-  .entrance-layout { width: 200vh; width: 200dvh; }
-  .wedding-entrance::before { content: ""; position: absolute; inset: 0; backdrop-filter: blur(14px) brightness(.65); }
+.is-opening .gate-trigger span { opacity: 0; }
+.gate-trigger:focus-visible{outline:2px solid var(--wine);outline-offset:14px}
+.wedding-entrance.is-opening{opacity:0;pointer-events:none}
+.is-opening .gate-monogram{opacity:0;transform:translate(-50%,-50%) scale(.97)}
+.is-opening .entrance-wash{opacity:0}
+.is-opening .gate-left{transform:rotateY(-102deg);filter:brightness(.94)}
+.is-opening .gate-right{transform:rotateY(102deg);filter:brightness(.94)}
+.is-opening .gate-arch{opacity:0}
+@media(max-width:760px){
+  .entrance-layout{padding:32px 28px 38px}
+  .gate-architecture{width:min(calc(100vw - 90px),340px);height:min(61svh,550px);perspective:1100px}
+  .gate-monogram{width:110px}
+
+}
+@media(max-height:500px){
+  .entrance-layout{padding:16px 24px 20px}
+  .gate-architecture{width:min(48vw,270px);height:57svh}
+  .gate-monogram{width:72px;padding:4px 6px}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}

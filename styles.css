@@ -380,7 +380,7 @@ main:focus{outline:none}
 .function-card { border-color: var(--line); border-radius: 3px; box-shadow: none; }
 .function-art { border-radius: 2px 2px 0 0; }
 .function-copy .eyebrow, .function-copy time strong { color: var(--wine); }
-.gate-trigger, .venue .button {
+.gate-trigger, .venue .button, .calendar-action {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -394,7 +394,7 @@ main:focus{outline:none}
   letter-spacing: .025em;
   box-shadow: none;
 }
-.gate-trigger:hover { background: #423039; }
+.gate-trigger:hover, .calendar-action:hover { background: #423039; }
 .venue .button, .venue .button:hover { background: #f6f1e9; color: var(--ink); }
 .venue .text-link.light { border-color: #bdb0a8; }
 .lightbox button { border: 1px solid #897e77; border-radius: 4px; }
@@ -424,3 +424,43 @@ main:focus{outline:none}
 .story-photographs img { width: 100%; height: auto; }
 
 .varied-gallery .moment-together .gallery-photo { aspect-ratio: 4 / 3; }
+
+.calendar-reveal {
+  width: min(100%, 480px);
+  padding: clamp(20px, 4vw, 40px) clamp(12px, 3vw, 30px);
+  border: 1px solid var(--line);
+  background: var(--white);
+  text-align: center;
+}
+.date-experience { min-width: 0; }
+.calendar-fields { display: grid; grid-template-columns: .7fr 1.5fr 1fr; gap: clamp(4px, 1vw, 12px); }
+.calendar-fields label {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #eee8df;
+  padding-top: 6px;
+  color: var(--muted);
+  font: 600 11px/1.5 var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.calendar-fields input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--wine);
+  text-align: center;
+  font: 500 clamp(17px, 2.6vw, 33px)/1.25 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.calendar-action { margin-top: 26px; cursor: pointer; }
+.calendar-action[aria-disabled="true"] { cursor: progress; }
+.calendar-reveal .date-announcement:empty { display: none; }

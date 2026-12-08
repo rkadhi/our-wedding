@@ -88,15 +88,40 @@
   });
 
   const revealButton = $('#reveal-date');
+  const dateFields = Array.from(document.querySelectorAll('#calendar-fields input'));
+  const finalDate = dateFields.map(field => field.value);
+  const monthNames = 'January February March April May June July August September October November December'.split(' ');
+  const wheels = [
+    Array.from({length: 31}, (_, index) => String(index + 1).padStart(2, '0')),
+    monthNames,
+    Array.from({length: 8}, (_, index) => String(Number(finalDate[2]) - 4 + index))
+  ];
+  const status = $('#date-announcement');
+  dateFields.forEach(field => {field.value = '—';});
   revealButton.hidden = false;
-  $('#date-announcement').textContent = 'A small surprise, just for you.';
   revealButton.addEventListener('click', () => {
-    $('#date-paper').classList.add('is-revealed');
-    revealButton.setAttribute('aria-expanded', 'true');
-    revealButton.tabIndex = -1;
-    $('#date-announcement').textContent = 'Saturday, 16 January 2027. Our forever begins.';
-    window.setTimeout(() => {revealButton.hidden = true;}, reducedMotion.matches ? 0 : 1400);
-  }, {once: true});
+    if (revealButton.getAttribute('aria-disabled') === 'true') return;
+    revealButton.setAttribute('aria-disabled', 'true');
+    status.textContent = '';
+    let tick = 0;
+    function spin() {
+      tick++;
+      dateFields.forEach((field, index) => {
+        const stop = 12 + index * 4;
+        field.value = reducedMotion.matches || tick >= stop
+          ? finalDate[index]
+          : wheels[index][(tick * 5 + index) % wheels[index].length];
+      });
+      if (!reducedMotion.matches && tick < 20) {
+        window.setTimeout(spin, 55 + tick * 4);
+        return;
+      }
+      status.textContent = 'Saturday, ' + finalDate.join(' ') + '.';
+      revealButton.textContent = 'Shuffle again';
+      revealButton.removeAttribute('aria-disabled');
+    }
+    spin();
+  });
 
   const wedding = Date.parse('2027-01-16T18:30:00+05:30');
   function updateCountdown() {

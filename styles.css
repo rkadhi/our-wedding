@@ -78,7 +78,8 @@
 .moment-card{min-width:0}
 .varied-gallery .gallery-photo{grid-column:auto;grid-row:auto;aspect-ratio:3/4;background:#e5dbce}
 .varied-gallery .gallery-photo img{height:100%;object-fit:cover;object-position:center}
-.moment-garden{padding-top:76px}
+.moment-rooftop{padding-top:76px}
+.moment-rooftop .gallery-photo img{object-position:20% center;scale:1.45;transform-origin:28% 65%}
 .moment-smiles{padding-top:142px}
 .moment-smiles .gallery-photo{aspect-ratio:4/5}
 .moment-card figcaption{font:italic clamp(21px,2vw,28px)/1.25 var(--serif);color:var(--muted);margin-top:16px}
@@ -110,7 +111,7 @@
   .hero-note{font-size:23px}
   .varied-gallery{grid-template-columns:1fr 1fr;gap:24px 16px;margin-top:35px}
   .moment-close{grid-column:1/-1;grid-row:1;width:88%;margin:0 auto 8px}
-  .moment-garden,.moment-smiles{padding-top:0}
+  .moment-rooftop,.moment-smiles{padding-top:0}
   .varied-gallery .gallery-photo{grid-row:auto;grid-column:auto;aspect-ratio:3/4}
   .moment-smiles .gallery-photo{aspect-ratio:3/4}
   .moment-card figcaption{font-size:21px;margin-top:12px}

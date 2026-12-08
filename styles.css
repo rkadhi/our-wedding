@@ -132,7 +132,7 @@ main:focus{outline:none}
 .entrance-scene{position:absolute;inset:0;display:block;pointer-events:none}
 .entrance-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
 .entrance-layout{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 28px 40px}
-.gate-architecture{position:relative;flex:none;width:min(72vw,450px);height:min(64svh,600px);perspective:1400px}
+.gate-architecture{position:relative;flex:0 1 auto;min-height:0;width:min(72vw,450px);height:min(64svh,600px);perspective:1400px}
 .gate-arch{position:absolute;inset:-9px;border:8px solid #e7cda9;border-radius:50% 50% 0 0 / 35% 35% 0 0;box-shadow:0 0 0 1px #a38155,0 0 0 4px #f4e7d1,0 0 0 5px #c2a273,0 18px 36px #67432935,inset 0 0 0 2px #ab8755;transition:opacity .65s ease .25s;pointer-events:none}
 .gate-leaf{position:absolute;inset-block:0;width:50%;backface-visibility:hidden;overflow:hidden;pointer-events:none;box-shadow:inset 0 0 16px #8c6f4912;transition:transform 1.05s cubic-bezier(.25,.1,.2,1),filter 1.05s ease;will-change:transform}
 .gate-leaf {
@@ -144,25 +144,18 @@ main:focus{outline:none}
 .gate-left{left:0;border-top-left-radius:100% 35%;transform-origin:left center;transform:rotateY(0deg);background-position:left center}
 .gate-right{right:0;border-top-right-radius:100% 35%;transform-origin:right center;transform:rotateY(0deg);background-position:right center}
 .gate-monogram {
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  width: 34%;
-  max-width: 145px;
-  height: auto;
-  padding: 12px;
-  border: 1px solid #b8a995;
-  border-radius: 50%;
-  background: #faf7ef;
-  box-shadow: 0 2px 8px #382a2317;
-  transform: translate(-50%, -50%);
-  transition: opacity .2s ease, transform .45s ease;
-  pointer-events: none;
+  position: relative;
+  flex: none;
+  width: auto;
+  height: clamp(58px, 10svh, 100px);
+  margin-bottom: clamp(20px, 3.4svh, 36px);
+  object-fit: contain;
+  transition: opacity .25s ease;
 }
 .gate-hit-area { position: absolute; inset: 0; cursor: pointer; }
 .gate-trigger {
   flex: none;
-  margin-top: 28px;
+  margin-top: clamp(44px, 7svh, 76px);
   min-height: 44px;
   cursor: pointer;
   touch-action: manipulation;
@@ -177,7 +170,7 @@ main:focus{outline:none}
 .is-opening .gate-trigger { opacity: 0; }
 .gate-trigger:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
 .wedding-entrance.is-opening{opacity:0;pointer-events:none}
-.is-opening .gate-monogram{opacity:0;transform:translate(-50%,-50%) scale(.97)}
+.is-opening .gate-monogram{opacity:0}
 .is-opening .entrance-wash{opacity:0}
 .is-opening .gate-left{transform:rotateY(-102deg);filter:brightness(.94)}
 .is-opening .gate-right{transform:rotateY(102deg);filter:brightness(.94)}
@@ -191,7 +184,8 @@ main:focus{outline:none}
 @media(max-height:500px){
   .entrance-layout{padding:16px 24px 20px}
   .gate-architecture{width:min(48vw,270px);height:57svh}
-  .gate-monogram{max-width:80px;padding:6px}
+  .gate-monogram{height:44px;margin-bottom:16px}
+  .gate-trigger{margin-top:32px}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}
@@ -404,3 +398,17 @@ main:focus{outline:none}
 .venue .button, .venue .button:hover { background: #f6f1e9; color: var(--ink); }
 .venue .text-link.light { border-color: #bdb0a8; }
 .lightbox button { border: 1px solid #897e77; border-radius: 4px; }
+
+.date-copy .text-link, .closing .text-link, .venue .text-link.light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: 500 15px/1.3 var(--sans);
+  text-align: center;
+}
+.venue .text-link.light { border-color: #aa9e98; }
+.lightbox button { min-height: 44px; border-radius: 5px; }

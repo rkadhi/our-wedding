@@ -131,82 +131,43 @@ main:focus{outline:none}
   background: #f8f4ec;
   overflow-y: auto;
 }
-.entrance-layout {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(20px, 4vh, 46px);
-  padding: 24px clamp(18px,3vw,56px);
-  min-width: 0;
-}
-.cover-heading { text-align: center; }
-.cover-heading p, .envelope-date { font: 500 10px/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase; }
-.cover-heading h2 { margin: 6px 0 0; font: 500 clamp(48px,6.5vw,104px)/1 var(--serif); }
-.cover-heading em { color: #907b69; }
-.photo-envelope {
-  position: relative;
-  width: min(100%, 435px, 72svh);
-  aspect-ratio: 1.7;
-  perspective: 1400px;
-}
-.envelope-date { position: absolute; bottom: 9%; width: 100%; text-align: center; font-size: 9px; }
-.envelope-back, .envelope-pocket, .envelope-flap {
-  position: absolute;
-  inset: 0;
-  border-radius: 3px;
-}
-.envelope-back {
-  background: #cbb9a5;
-  box-shadow: 0 14px 28px -8px #47382e55;
-}
-.envelope-pocket {
-  background: conic-gradient(from 0deg at 50% 62%, #e4d5c3 0deg 125deg, #f5ecdf 126deg 233deg, #e9ddce 234deg);
-}
-.envelope-flap {
+.floral-welcome {
+  min-height: 100%;
   display: grid;
-  place-items: start center;
-  padding-top: 6%;
-  background: linear-gradient(160deg, #fffcf4, #ecdecb);
-  clip-path: polygon(0 0,100% 0,50% 67%);
-  transform-origin: center top;
-  backface-visibility: hidden;
-  transition: transform .85s ease;
+  place-items: center;
+  padding: clamp(16px, 4svh, 52px) 18px;
+  background: #eee0cb url('assets/entrance/wedding-garden-desktop.webp') center / cover;
 }
-.envelope-flap img { width: 14%; height: auto; }
-.gate-hit-area { position: absolute; inset: 0; cursor: pointer; }
-.is-opening .envelope-flap { transform: rotateX(155deg); }
-.gate-trigger {
-  flex: none;
-  margin-top: 0;
-  min-height: 44px;
-  cursor: pointer;
-  touch-action: manipulation;
-  padding: 10px 20px;
-  white-space: nowrap;
-  border: 1px solid #af8956;
-  border-radius: 24px;
-  color: var(--wine);
-  background: #fff4df;
-  font: 600 17px Georgia, serif;
+.family-card {
+  width: min(100%, 530px);
+  text-align: center;
+  padding: clamp(20px, 3.3svh, 36px) clamp(12px, 3vw, 40px);
+  border: 1px solid #b59a74;
+  border-radius: 46% 46% 4px 4px / 14% 14% 4px 4px;
+  background: #fff9eff5;
+  box-shadow: inset 0 0 0 5px #fffaf0, inset 0 0 0 6px #d8c6ad, 0 8px 30px #57422d1f;
 }
-.is-opening .gate-trigger { opacity: 0; }
-.gate-trigger:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
-.wedding-entrance.is-opening{opacity:0;pointer-events:none}
+.family-crest { width: clamp(50px, 7.5svh, 78px); margin: 0 auto 12px; }
+.family-card h2 { font: 500 clamp(24px, 3.5svh, 37px)/1.12 var(--serif); letter-spacing: 0; }
+.family-intro { margin-top: 4px; font: 400 clamp(13px, 1.8svh, 16px)/1.4 var(--sans); }
+.family-names { margin: clamp(16px, 3svh, 32px) auto; text-align: center; }
+.family-names strong { display: block; font: italic 500 clamp(35px, 6svh, 58px)/1.08 var(--serif); color: var(--wine); }
+.family-names span { display: block; margin: 5px 0; font: 400 clamp(13px, 1.8svh, 16px)/1.4 var(--sans); color: var(--muted); }
+.family-names i { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font: italic 22px var(--serif); }
+.family-names i::before, .family-names i::after { content: ''; width: 32px; border-bottom: 1px solid var(--line); }
+.inside-family { margin-top: 32px; }
+.wedding-entrance.is-opening { opacity: 0; pointer-events: none; }
 @media (max-width: 700px) and (orientation: portrait) {
-  .entrance-layout {
-    gap: clamp(26px, 5svh, 48px);
-    padding: 14px 20px max(16px, env(safe-area-inset-bottom));
-  }
-  .photo-envelope { width: min(83vw, 65svh, 365px); }
-  .cover-heading h2 { font-size: clamp(40px, 6.3svh, 62px); }
+  .floral-welcome { background-image: url('assets/entrance/wedding-garden-mobile.webp'); }
+  .family-card { max-width: 390px; }
 }
-@media (max-height: 500px) and (orientation: landscape) {
-  .entrance-layout { gap: 10px; padding: 10px; }
-  .cover-heading h2 { font-size: 36px; }
-  .photo-envelope { width: min(66svh, 100%); }
+@media (max-height: 520px) and (orientation: landscape) {
+  .floral-welcome { padding: 10px 18px; }
+  .family-card { width: min(94%, 720px); padding: 12px 18px; }
+  .family-crest { width: 40px; margin-bottom: 4px; }
+  .family-card .family-names { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 12px 0; }
+  .family-card .family-names i::before, .family-card .family-names i::after { display:none; }
 }
-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}
 
 .function-cards {

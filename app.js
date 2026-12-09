@@ -87,7 +87,8 @@
   dateFields.forEach(field => {field.value = '—';});
   const calendarLink = $('#add-to-calendar');
   const calendarMonth = $('#calendar-month');
-  calendarMonth.classList.add('is-awaiting-date');
+  const calendarLeaf = $('#calendar-leaf');
+  calendarLeaf.hidden = false;
   calendarMonth.setAttribute('aria-hidden', 'true');
   revealButton.hidden = false;
   revealButton.addEventListener('click', () => {
@@ -106,8 +107,16 @@
       }
       field.value = finalDate[index];
     }
-    Promise.all(dateFields.map(turnPages)).then(() => {
-      calendarMonth.classList.remove('is-awaiting-date');
+    Promise.all(dateFields.map(turnPages)).then(async () => {
+      if (!reducedMotion.matches) {
+        await calendarLeaf.animate([
+          {transform: 'rotateX(0)', opacity: 1},
+          {transform: 'rotateX(54deg)', opacity: 1, offset: .58},
+          {transform: 'rotateX(88deg)', opacity: 0}
+        ], {duration: 520, easing: 'cubic-bezier(.26,.72,.28,1)'}).finished;
+      }
+      calendarLeaf.hidden = true;
+      calendarMonth.classList.add('is-revealed');
       calendarMonth.removeAttribute('aria-hidden');
       status.textContent = 'Saturday, ' + finalDate.join(' ') + '.';
       const transferFocus = document.activeElement === revealButton;

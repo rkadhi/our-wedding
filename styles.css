@@ -121,7 +121,7 @@ body.entrance-pending{overflow:hidden}
 .entrance-pending .hero-enter,.entrance-pending .hero-media img{animation-play-state:paused}
 .wedding-entrance.is-opening~main .hero-enter,.wedding-entrance.is-opening~main .hero-media img{animation-play-state:running}
 main:focus{outline:none}
-.wedding-entrance{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent;color:var(--wine);opacity:1;transition:opacity 1.15s ease .72s;isolation:isolate}
+.wedding-entrance{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent;color:var(--wine);opacity:1;transition:opacity .85s ease 2.15s;isolation:isolate}
 .wedding-entrance:not([open]){display:none}
 .wedding-entrance::backdrop{background:transparent}
 .entrance-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
@@ -140,15 +140,38 @@ main:focus{outline:none}
 }
 .gate-left{left:0;border-top-left-radius:100% 35%;transform-origin:left center;transform:rotateY(0deg);background-position:left center}
 .gate-right{right:0;border-top-right-radius:100% 35%;transform-origin:right center;transform:rotateY(0deg);background-position:right center}
-.gate-monogram {
-  position: relative;
-  flex: none;
-  width: auto;
-  height: clamp(58px, 10svh, 100px);
-  margin-bottom: clamp(20px, 3.4svh, 36px);
-  object-fit: contain;
-  transition: opacity .25s ease;
+.gate-portrait {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 41% center;
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
 }
+.gate-seal {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: clamp(60px, 22%, 92px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 1px solid #ab9074;
+  border-radius: 48% 52% 49% 51% / 52% 47% 53% 48%;
+  background: radial-gradient(ellipse at 36% 28%, #f5e5ce, #dfc5a3 78%, #bba083);
+  box-shadow: inset 1px 2px 2px #fff3df, inset -1px -2px 3px #a3886c, 0 3px 6px #51392645;
+  transition: transform .35s ease, opacity .28s ease;
+  pointer-events: none;
+}
+.gate-seal::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border: 1px solid #bda384;
+  border-radius: 50%;
+}
+.gate-monogram { width: 73%; height: auto; }
 .gate-hit-area { position: absolute; inset: 0; cursor: pointer; }
 .gate-trigger {
   flex: none;
@@ -167,10 +190,10 @@ main:focus{outline:none}
 .is-opening .gate-trigger { opacity: 0; }
 .gate-trigger:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
 .wedding-entrance.is-opening{opacity:0;pointer-events:none}
-.is-opening .gate-monogram{opacity:0}
+.is-opening .gate-seal{opacity:0;transform:translate(-50%, -58%) rotate(-5deg)}
 .is-opening .entrance-wash{opacity:0}
-.is-opening .gate-left{transform:rotateY(-64deg);filter:saturate(.62) brightness(.97)}
-.is-opening .gate-right{transform:rotateY(64deg);filter:saturate(.62) brightness(.97)}
+.is-opening .gate-left{transform:rotateY(-82deg);filter:saturate(.62) brightness(.97)}
+.is-opening .gate-right{transform:rotateY(82deg);filter:saturate(.62) brightness(.97)}
 .is-opening .gate-arch{opacity:0}
 @media(max-width:760px){
   .entrance-layout{padding:32px 28px 38px}
@@ -181,7 +204,6 @@ main:focus{outline:none}
 @media(max-height:500px){
   .entrance-layout{padding:16px 24px 20px}
   .gate-architecture{width:min(48vw,270px);height:57svh}
-  .gate-monogram{height:44px;margin-bottom:16px}
   .gate-trigger{margin-top:32px}
 }
 

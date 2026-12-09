@@ -22,7 +22,7 @@
     entrance.classList.add('is-opening');
     openDoors.setAttribute('aria-disabled', 'true');
     openDoors.setAttribute('aria-label', 'Opening the doors');
-    entranceTimeout = window.setTimeout(finishEntrance, 2100);
+    entranceTimeout = window.setTimeout(finishEntrance, 3200);
   }
   openDoors.addEventListener('click', () => enterInvitation());
   entrance.addEventListener('cancel', event => {event.preventDefault(); enterInvitation(true);});

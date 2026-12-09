@@ -132,12 +132,15 @@ main:focus{outline:none}
   background: linear-gradient(#30261e1c, #30261e54), #bd9a76 url('assets/entrance/wedding-garden-desktop.webp') center / cover;
 }
 .stationery-cover {
+  --cover-inset: clamp(32px, 5.5svh, 48px);
+  --cover-gap: clamp(12px, 2.2svh, 20px);
+  --logo-width: clamp(50px, 11svh, 88px);
   width: min(100%, 510px);
   position: relative;
   display: grid;
   justify-items: center;
-  gap: clamp(9px, 2.2svh, 20px);
-  padding: clamp(38px, 8svh, 72px) 16px clamp(32px, 5svh, 50px);
+  gap: var(--cover-gap);
+  padding: var(--cover-inset) 16px;
   color: #fff2da;
   background: radial-gradient(ellipse at top, #304d3f, #1c342b 72%);
   border: 1px solid #c6a66b;
@@ -152,13 +155,16 @@ main:focus{outline:none}
   border-radius: inherit;
   pointer-events: none;
 }
-.cover-monogram { width: clamp(50px, 11svh, 88px); height: auto; filter: brightness(0) saturate(100%) invert(89%) sepia(28%) saturate(487%) hue-rotate(341deg); }
+.cover-monogram { width: var(--logo-width); height: auto;
+  /* Offset the transparent edges of the monogram so the visible ink sets the spacing. */
+  margin-block: calc(-.199 * var(--logo-width)) calc(-.152 * var(--logo-width));
+  filter: brightness(0) saturate(100%) invert(89%) sepia(28%) saturate(487%) hue-rotate(341deg); }
 .cover-blessing { font-size: clamp(14px, 2.2svh, 18px); color: #efd49b; }
 .stationery-cover h2 { font: 500 clamp(45px, 10vw, 86px)/.95 var(--serif); text-align: center; }
 .stationery-cover h2 em { color: #e3be80; }
 .stationery-cover .gate-trigger {
   position: relative;
-  margin-top: clamp(18px, 2.8svh, 28px);
+  margin-top: calc(var(--cover-inset) - var(--cover-gap));
   min-height: 44px;
   background: #eed6a7;
   border-color: #eed6a7;
@@ -190,7 +196,7 @@ main:focus{outline:none}
 }
 @media (max-height: 480px) {
   .wedding-entrance[open] { padding: 12px; }
-  .stationery-cover { gap: 8px; padding: 24px 16px 24px; }
+  .stationery-cover { --cover-inset: 26px; --cover-gap: 8px; }
   .stationery-cover h2 { font-size: clamp(40px, 10svh, 54px); }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}

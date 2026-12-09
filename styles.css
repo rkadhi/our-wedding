@@ -482,37 +482,33 @@ main:focus{outline:none}
 .calendar-reveal .date-announcement { margin: 26px 0 0; }
 .calendar-reveal .date-announcement:empty { display: none; }
 
-/* A compact ceremony clock stays in view throughout the invitation. */
-html { scroll-padding-top: 90px; }
+
 .arrival-countdown {
-  position: sticky;
-  top: 0;
-  z-index: 8;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: center;
   gap: 12px;
-  padding: 9px var(--gutter);
-  text-align: left;
-  background: #faf7f1;
-  border-bottom: 1px solid #cdbeb0;
-  box-shadow: 0 3px 12px #4030390c;
+  padding: clamp(18px, 2vw, 28px) 16px;
+  text-align: center;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
-.arrival-countdown .countdown-intro { border-left: 2px solid #b59e84; padding-left: 12px; }
-.arrival-countdown .countdown { width: auto; max-width: none; gap: 0; }
-.arrival-countdown .countdown > div { min-width: 58px; padding: 0 10px; }
-.arrival-countdown .countdown > div ~ div { border-left: 1px solid var(--line); }
-.arrival-countdown .countdown > div > span { font-size: 33px; color: var(--wine); }
-.arrival-countdown .countdown small { font-size: 9px; margin-top: 4px; }
+.countdown-intro .eyebrow {
+  font: italic 500 clamp(21px, 2vw, 29px)/1.1 var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.arrival-countdown .countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  width: min(100%, 360px);
+}
+.arrival-countdown .countdown > div { min-width: 0; }
+.arrival-countdown .countdown > div > span {
+  font: 500 clamp(30px, 3.1vw, 42px)/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--wine);
+}
+.arrival-countdown .countdown small { margin-top: 4px; font-size: 10px; letter-spacing: .09em; }
 .arrival-countdown .count-divider { display: none; }
-.arrival-countdown .count-note { margin-top: 1px; }
-@media(max-width:600px) {
-  .arrival-countdown { padding: 8px 10px; gap: 5px; }
-  .arrival-countdown .countdown-intro { padding-left: 7px; }
-  .arrival-countdown .eyebrow { font-size: 10px; letter-spacing: .06em; line-height: 1.25; }
-  .arrival-countdown .count-note { font-size: 10px; line-height: 1.25; }
-  .arrival-countdown .countdown > div { min-width: 39px; padding: 0 4px; }
-  .arrival-countdown .countdown > div > span { font-size: 25px; }
-  .arrival-countdown .countdown small { font-size: 8px; letter-spacing: .02em; }
-}
+.arrival-countdown .count-note { margin: 0; color: var(--muted); font-size: 12px; }

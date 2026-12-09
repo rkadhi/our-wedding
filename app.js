@@ -85,6 +85,8 @@
   ];
   const status = $('#date-announcement');
   dateFields.forEach(field => {field.value = '—';});
+  const calendarLink = $('#add-to-calendar');
+  calendarLink.hidden = true;
   revealButton.hidden = false;
   revealButton.addEventListener('click', () => {
     if (revealButton.getAttribute('aria-disabled') === 'true') return;
@@ -107,7 +109,8 @@
       status.textContent = 'Saturday, ' + finalDate.join(' ') + '.';
       const transferFocus = document.activeElement === revealButton;
       revealButton.hidden = true;
-      if (transferFocus) status.focus({preventScroll: true});
+      calendarLink.hidden = false;
+      if (transferFocus) calendarLink.focus({preventScroll: true});
     });
   }, {once: true});
 

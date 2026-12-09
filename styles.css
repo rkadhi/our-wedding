@@ -127,24 +127,10 @@ main:focus{outline:none}
 .entrance-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .wedding-entrance[open] {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
   background: #f8f4ec;
   overflow-y: auto;
 }
-.entrance-wash { min-height: 0; padding: clamp(12px, 2vw, 36px); }
-.cover-mosaic {
-  height: 100%;
-  display: grid;
-  grid-template: repeat(2, minmax(0,1fr)) / minmax(0,1.35fr) minmax(0,1fr);
-  gap: clamp(4px, .65vw, 10px);
-}
-.cover-mosaic img { width:100%; height:100%; object-fit:cover; }
-.cover-mosaic img:first-child { grid-row: span 2; object-position: 52% 43%; }
-.cover-mosaic img:nth-child(2) { object-position: center 40%; }
-.cover-mosaic img:last-child { object-position: center 42%; }
-.is-opening .cover-mosaic { visibility:hidden; }
 .entrance-layout {
   display: flex;
   flex-direction: column;
@@ -207,19 +193,12 @@ main:focus{outline:none}
 .is-opening .gate-trigger { opacity: 0; }
 .gate-trigger:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
 .wedding-entrance.is-opening{opacity:0;pointer-events:none}
-.is-opening .entrance-wash{opacity:0}
 @media (max-width: 700px) and (orientation: portrait) {
-  .wedding-entrance[open] {
-    grid-template-columns: minmax(0,1fr);
-    grid-template-rows: minmax(155px, 43%) minmax(min-content, 1fr);
-  }
-  .entrance-wash { padding: max(10px, env(safe-area-inset-top)) 10px 0; }
-  .cover-mosaic { grid-template-columns: 1.2fr 1fr; }
   .entrance-layout {
-    gap: clamp(12px, 2.4svh, 26px);
+    gap: clamp(26px, 5svh, 48px);
     padding: 14px 20px max(16px, env(safe-area-inset-bottom));
   }
-  .photo-envelope { width: min(81vw, 43svh, 365px); }
+  .photo-envelope { width: min(83vw, 65svh, 365px); }
   .cover-heading h2 { font-size: clamp(40px, 6.3svh, 62px); }
 }
 @media (max-height: 500px) and (orientation: landscape) {

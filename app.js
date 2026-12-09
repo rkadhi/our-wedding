@@ -9,13 +9,6 @@
   const openDoors = $('#open-doors');
   let entranceOpening = false;
   let entranceTimeout;
-  let idleTimer;
-  function scheduleEntrance() {
-    window.clearTimeout(idleTimer);
-    if (entrance.open && !entranceOpening && !document.hidden) {
-      idleTimer = window.setTimeout(() => enterInvitation(), 3000);
-    }
-  }
   function finishEntrance() {
     window.clearTimeout(entranceTimeout);
     if (entrance.open) entrance.close();
@@ -23,7 +16,6 @@
     $('#main').focus({preventScroll: true});
   }
   function enterInvitation(immediately = false) {
-    window.clearTimeout(idleTimer);
     if (immediately || reducedMotion.matches) {finishEntrance(); return;}
     if (entranceOpening) return;
     entranceOpening = true;
@@ -42,11 +34,6 @@
     try {
       entrance.showModal();
       document.body.classList.add('entrance-pending');
-      for (const event of ['pointerdown', 'keydown']) {
-        entrance.addEventListener(event, scheduleEntrance);
-      }
-      document.addEventListener('visibilitychange', scheduleEntrance);
-      scheduleEntrance();
     } catch {document.body.classList.remove('entrance-pending');}
   }
 

@@ -137,7 +137,7 @@ main:focus{outline:none}
   display: grid;
   justify-items: center;
   gap: clamp(9px, 2.2svh, 20px);
-  padding: clamp(38px, 8svh, 72px) 16px clamp(22px, 5svh, 50px);
+  padding: clamp(38px, 8svh, 72px) 16px clamp(32px, 5svh, 50px);
   color: #fff2da;
   background: radial-gradient(ellipse at top, #304d3f, #1c342b 72%);
   border: 1px solid #c6a66b;
@@ -158,7 +158,7 @@ main:focus{outline:none}
 .stationery-cover h2 em { color: #e3be80; }
 .stationery-cover .gate-trigger {
   position: relative;
-  margin-top: 6px;
+  margin-top: clamp(18px, 2.8svh, 28px);
   min-height: 44px;
   background: #eed6a7;
   border-color: #eed6a7;
@@ -190,7 +190,7 @@ main:focus{outline:none}
 }
 @media (max-height: 480px) {
   .wedding-entrance[open] { padding: 12px; }
-  .stationery-cover { gap: 8px; padding: 24px 16px 16px; }
+  .stationery-cover { gap: 8px; padding: 24px 16px 24px; }
   .stationery-cover h2 { font-size: clamp(40px, 10svh, 54px); }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}

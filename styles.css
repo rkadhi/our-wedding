@@ -483,10 +483,32 @@ main:focus{outline:none}
   font-variant-numeric: lining-nums tabular-nums;
 }
 .calendar-fields label + label input { border-left: 1px solid var(--line); }
-.calendar-action { margin-top: 30px; cursor: pointer; }
+.calendar-fields label { position: relative; }
+.calendar-fields label:first-child::after {
+  content: '♡' / '';
+  position: absolute;
+  inset: auto 0 -6px;
+  color: #8c4355;
+  font: 22px/1 Georgia, serif;
+  opacity: 0;
+  transform: scale(.65);
+  transition: opacity .35s ease, transform .45s ease;
+}
+.calendar-fields label.date-settled:first-child::after { opacity: 1; transform: scale(1); }
+.calendar-response { display: grid; place-items: center; margin-top: 30px; min-height: 46px; }
+.calendar-action { cursor: pointer; }
+.calendar-action[hidden] { display: none; }
 .calendar-action[aria-disabled="true"] { cursor: progress; }
-.calendar-reveal .date-announcement { margin: 26px 0 0; }
+.calendar-reveal .date-announcement {
+  margin: 0;
+  color: var(--wine);
+  font: italic 500 clamp(20px, 3vw, 27px)/1.3 var(--serif);
+}
 .calendar-reveal .date-announcement:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .calendar-reveal .date-announcement:not(:empty) { animation: date-signature .55s ease-out both; }
+  @keyframes date-signature { from { opacity: 0; transform: translateY(4px); } }
+}
 
 
 .arrival-countdown {

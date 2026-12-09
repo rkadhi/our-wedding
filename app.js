@@ -90,25 +90,25 @@
     if (revealButton.getAttribute('aria-disabled') === 'true') return;
     revealButton.setAttribute('aria-disabled', 'true');
     status.textContent = '';
-    let tick = 0;
-    function spin() {
-      tick++;
-      dateFields.forEach((field, index) => {
-        const stop = 12 + index * 4;
-        field.value = reducedMotion.matches || tick >= stop
-          ? finalDate[index]
-          : wheels[index][(tick * 5 + index) % wheels[index].length];
-      });
-      if (!reducedMotion.matches && tick < 20) {
-        window.setTimeout(spin, 55 + tick * 4);
-        return;
+    async function turnPages(field, index) {
+      const turns = 7 + index * 2;
+      for (let turn = 0; turn < turns && !reducedMotion.matches; turn++) {
+        field.value = wheels[index][(turn * 5 + index) % wheels[index].length];
+        await field.animate([
+          {transform: 'translateY(5px)', opacity: .6},
+          {transform: 'translateY(0)', opacity: 1, offset: .48},
+          {transform: 'translateY(-4px)', opacity: .7}
+        ], {duration: 90 + turn * 14, easing: 'ease-in-out'}).finished;
       }
+      field.value = finalDate[index];
+      field.parentElement.classList.add('date-settled');
+    }
+    Promise.all(dateFields.map(turnPages)).then(() => {
       status.textContent = 'Saturday, ' + finalDate.join(' ') + '.';
       const transferFocus = document.activeElement === revealButton;
       revealButton.hidden = true;
       if (transferFocus) status.focus({preventScroll: true});
-    }
-    spin();
+    });
   }, {once: true});
 
   const wedding = Date.parse('2027-01-16T18:30:00+05:30');

@@ -103,7 +103,6 @@
         ], {duration: 90 + turn * 14, easing: 'ease-in-out'}).finished;
       }
       field.value = finalDate[index];
-      field.parentElement.classList.add('date-settled');
     }
     Promise.all(dateFields.map(turnPages)).then(() => {
       status.textContent = 'Saturday, ' + finalDate.join(' ') + '.';

@@ -17,37 +17,29 @@
   <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/sunset-together.jpeg" as="image">
   <link rel="preload" as="image" href="assets/brand/rj-monogram.png">
-  <link rel="stylesheet" href="styles.css?v=20261209-gatefold">
-  <script src="app.js?v=20261209-seal" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261209-mosaic">
+  <script src="app.js?v=20261209-mosaic" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to the invitation</a>
   <dialog class="wedding-entrance" id="wedding-entrance" aria-labelledby="entrance-title" aria-describedby="entrance-description">
     <div class="entrance-wash" aria-hidden="true">
-      <picture class="entrance-scene">
-        <source media="(max-width:760px)" srcset="assets/entrance/wedding-garden-mobile.webp">
-        <img src="assets/entrance/wedding-garden-desktop.webp" alt="" fetchpriority="high" decoding="async">
-      </picture>
+      <div class="cover-mosaic">
+        <img src="assets/photos/evening-portrait.webp" alt="">
+        <img src="assets/photos/resting-together.webp" alt="">
+        <img src="assets/photos/little-adventures.jpeg" alt="">
+        <img src="assets/photos/linked-hands.webp" alt="">
+        <img src="assets/photos/traditional-together.webp" alt="">
+        <img src="assets/photos/sunset-together.jpeg" alt="">
+      </div>
     </div>
     <h2 class="entrance-accessible" id="entrance-title">Raj & Juhi’s wedding invitation</h2>
     <p class="entrance-accessible" id="entrance-description">Select the monogram or Unfold the celebration to open the invitation.</p>
     <div class="entrance-layout">
-      <div class="gate-architecture">
-        <img class="gate-portrait" src="assets/photos/evening-portrait.webp" alt="Raj and Juhi standing together" width="2048" height="1365">
-        <div class="gate-leaf gate-left" aria-hidden="true">
-          <div class="gate-print">
-            <span class="gate-dateline">January 2027</span>
-            <img src="assets/brand/rj-monogram.png" alt="" width="1312" height="1199">
-            <span class="gate-signature">Raj &amp; Juhi</span>
-          </div>
-        </div>
-        <div class="gate-leaf gate-right" aria-hidden="true">
-          <div class="gate-print">
-            <span class="gate-dateline">January 2027</span>
-            <img src="assets/brand/rj-monogram.png" alt="" width="1312" height="1199">
-            <span class="gate-signature">Raj &amp; Juhi</span>
-          </div>
-        </div>
+      <div class="photo-envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"><img src="assets/brand/rj-monogram.png" alt="Raj and Juhi’s monogram" width="1312" height="1199"></div>
         <label class="gate-hit-area" for="open-doors" aria-hidden="true"></label>
       </div>
       <button class="gate-trigger" id="open-doors" type="button" aria-label="Unfold the celebration" autofocus>Unfold the celebration</button>

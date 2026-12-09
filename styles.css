@@ -121,67 +121,48 @@ body.entrance-pending{overflow:hidden}
 .entrance-pending .hero-enter,.entrance-pending .hero-media img{animation-play-state:paused}
 .wedding-entrance.is-opening~main .hero-enter,.wedding-entrance.is-opening~main .hero-media img{animation-play-state:running}
 main:focus{outline:none}
-.wedding-entrance{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent;color:var(--wine);opacity:1;transition:opacity .85s ease 2.15s;isolation:isolate}
+.wedding-entrance{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent;color:var(--wine);opacity:1;transition:opacity .55s ease .45s;isolation:isolate}
 .wedding-entrance:not([open]){display:none}
 .wedding-entrance::backdrop{background:transparent}
 .entrance-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .entrance-wash{position:absolute;inset:0;pointer-events:none;background:#e7d5c2;transition:opacity 1.5s ease .25s}
-.entrance-scene{position:absolute;inset:0;display:block;pointer-events:none}
-.entrance-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+.cover-mosaic { position:absolute; inset:0; display:grid; grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr)); gap:3px; opacity:.32; filter:saturate(.45); }
+.cover-mosaic img { width:100%; height:100%; object-fit:cover; }
+@media(max-width:650px){ .cover-mosaic { grid-template:repeat(3,minmax(0,1fr))/repeat(2,minmax(0,1fr)); } }
+.is-opening .cover-mosaic { visibility:hidden; }
 .entrance-layout{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 28px 40px}
-.gate-architecture{position:relative;flex:0 1 auto;min-height:0;width:min(72vw,450px);height:min(64svh,600px);perspective:1400px}
-.gate-architecture {
-  box-shadow: 0 3px 6px #49372a24, 0 22px 54px -15px #49372a65;
-  border-radius: 3px;
+.photo-envelope {
+  position: relative;
+  width: min(83vw, 530px, 86svh);
+  aspect-ratio: 1.6;
+  margin-top: min(8svh, 70px);
+  perspective: 1400px;
 }
-.gate-portrait {
+.envelope-back, .envelope-pocket, .envelope-flap {
   position: absolute;
   inset: 0;
-  height: 100%;
-  border: 8px solid #f6f0e6;
-  object-fit: cover;
-  object-position: 41% center;
+  border-radius: 3px;
 }
-.gate-leaf {
-  position: absolute;
-  inset-block: 0;
-  width: 50%;
-  overflow: hidden;
+.envelope-back {
+  background: #cbb9a5;
+  box-shadow: 0 14px 28px -8px #47382e55;
+}
+.envelope-pocket {
+  background: conic-gradient(from 0deg at 50% 62%, #e4d5c3 0deg 125deg, #f5ecdf 126deg 233deg, #e9ddce 234deg);
+}
+.envelope-flap {
+  display: grid;
+  place-items: start center;
+  padding-top: 6%;
+  background: linear-gradient(160deg, #fffcf4, #ecdecb);
+  clip-path: polygon(0 0,100% 0,50% 67%);
+  transform-origin: center top;
   backface-visibility: hidden;
-  transition: transform 1.9s cubic-bezier(.38,0,.35,1);
-  background: linear-gradient(112deg, #fffdf6, #f1e9dd);
+  transition: transform .85s ease;
 }
-.gate-left { left: 0; transform-origin: left center; }
-.gate-right {
-  right: 0;
-  transform-origin: right center;
-  background: linear-gradient(100deg, #ebe2d6, #faf5eb 10%, #f7f0e5);
-}
-.gate-print {
-  position: absolute;
-  inset-block: 0;
-  left: 0;
-  width: 200%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-evenly;
-  padding: 8% 0;
-  color: var(--wine);
-}
-.gate-right .gate-print { left: -100%; }
-.gate-print::before, .gate-print::after {
-  content: '';
-  position: absolute;
-  inset: 14px;
-  border: 1px solid #c0ae95;
-  pointer-events: none;
-}
-.gate-print::after { inset: 19px; border-color: #ded1bf; }
-.gate-print img { width: 46%; height: 37%; object-fit: contain; }
-.gate-dateline { font: 500 11px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .22em; }
-.gate-signature { font: italic 500 clamp(24px, 3vw, 36px)/1.05 var(--serif); }
+.envelope-flap img { width: 14%; height: auto; }
 .gate-hit-area { position: absolute; inset: 0; cursor: pointer; }
+.is-opening .envelope-flap { transform: rotateX(155deg); }
 .gate-trigger {
   flex: none;
   margin-top: clamp(44px, 7svh, 76px);
@@ -200,21 +181,10 @@ main:focus{outline:none}
 .gate-trigger:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
 .wedding-entrance.is-opening{opacity:0;pointer-events:none}
 .is-opening .entrance-wash{opacity:0}
-.is-opening .gate-left{transform:rotateY(-82deg);filter:brightness(.98)}
-.is-opening .gate-right{transform:rotateY(82deg);filter:brightness(.98)}
-@media(max-width:760px){
-  .entrance-layout{padding:32px 28px 38px}
-  .gate-architecture{width:min(calc(100vw - 90px),340px);height:min(61svh,550px);perspective:1100px}
-
-
-}
 @media(max-height:500px){
-  .entrance-layout{padding:16px 24px 20px}
-  .gate-architecture{width:min(48vw,270px);height:57svh}
-  .gate-print { padding: 4px 0; }
-  .gate-print::before { inset: 7px; }
-  .gate-print::after { inset: 10px; }
-  .gate-trigger{margin-top:32px}
+  .entrance-layout { padding: 12px; }
+  .photo-envelope { width: min(72vw, 74svh); margin-top: 4svh; }
+  .gate-trigger { margin-top: 18px; }
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}
@@ -395,7 +365,6 @@ main:focus{outline:none}
   --gold: #806e5c;
   --line: #d2c8bd;
 }
-.entrance-scene img { filter: saturate(.47); }
 .arrival-countdown, .date-section { background: #ece8e0; }
 .celebrations { background: #f0ede7; }
 .date-cover {

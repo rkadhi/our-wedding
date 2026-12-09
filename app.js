@@ -86,7 +86,9 @@
   const status = $('#date-announcement');
   dateFields.forEach(field => {field.value = '—';});
   const calendarLink = $('#add-to-calendar');
-  calendarLink.hidden = true;
+  const calendarMonth = $('#calendar-month');
+  calendarMonth.classList.add('is-awaiting-date');
+  calendarMonth.setAttribute('aria-hidden', 'true');
   revealButton.hidden = false;
   revealButton.addEventListener('click', () => {
     if (revealButton.getAttribute('aria-disabled') === 'true') return;
@@ -105,6 +107,8 @@
       field.value = finalDate[index];
     }
     Promise.all(dateFields.map(turnPages)).then(() => {
+      calendarMonth.classList.remove('is-awaiting-date');
+      calendarMonth.removeAttribute('aria-hidden');
       status.textContent = 'Saturday, ' + finalDate.join(' ') + '.';
       const transferFocus = document.activeElement === revealButton;
       revealButton.hidden = true;

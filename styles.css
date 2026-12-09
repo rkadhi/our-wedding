@@ -74,18 +74,15 @@
 .paper-monogram img{width:95px;height:95px;object-fit:contain}
 .date-cover{background:linear-gradient(125deg,#6a3a47,#532e3a);border-color:#532e3a;box-shadow:inset 0 0 0 16px #633644,inset 0 0 0 17px #d4bca566}
 .cover-action{font-size:14px;margin-top:35px}
-.varied-gallery{display:grid;grid-template-columns:.9fr 1.15fr .9fr;grid-auto-flow:row;grid-auto-rows:auto;gap:clamp(20px,3vw,46px);align-items:start;margin-top:65px}
+.varied-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;grid-auto-rows:auto;gap:clamp(20px,3vw,46px);align-items:start;margin-top:65px}
 .moment-card{min-width:0}
-.varied-gallery .gallery-photo{grid-column:auto;grid-row:auto;aspect-ratio:3/4;background:#e5dbce}
+.varied-gallery .gallery-photo{grid-column:auto;grid-row:auto;aspect-ratio:1;background:#e5dbce}
 .varied-gallery .gallery-photo img{height:100%;object-fit:cover;object-position:center}
-.moment-garden{padding-top:76px}
-.moment-smiles{padding-top:142px}
-.moment-smiles .gallery-photo{aspect-ratio:4/5}
 .moment-card figcaption{font:italic clamp(21px,2vw,28px)/1.25 var(--serif);color:var(--muted);margin-top:16px}
 .closing-monogram{width:155px;height:142px;object-fit:contain;margin:0 auto 34px}
 .invitation-copy,.story-words>p:last-child,.date-copy>p:not(.eyebrow){font-size:16px}
 .gallery-heading>p{font-size:14px}
-@media(max-width:1100px) and (min-width:761px){.hero-copy h1{font-size:130px}.arrival-countdown{gap:20px}.arrival-countdown .countdown{gap:12px}.countdown-intro .eyebrow{font-size:12px}.arrival-countdown .count-note{font-size:12px}.moment-smiles{padding-top:110px}}
+@media(max-width:1100px) and (min-width:761px){.hero-copy h1{font-size:130px}.arrival-countdown{gap:20px}.arrival-countdown .countdown{gap:12px}.countdown-intro .eyebrow{font-size:12px}.arrival-countdown .count-note{font-size:12px}}
 @media(max-width:760px){
 
   .brand-logo{width:76px;height:66px}
@@ -423,7 +420,9 @@ main:focus{outline:none}
 }
 .story-photographs img { width: 100%; height: auto; }
 
-.varied-gallery .moment-together .gallery-photo { aspect-ratio: 4 / 3; }
+@media(max-width:760px){
+  .varied-gallery .moment-together .gallery-photo { aspect-ratio: 4 / 3; }
+}
 
 .date-experience { min-width: 0; width: 100%; }
 .calendar-reveal {

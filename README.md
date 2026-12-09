@@ -7,7 +7,7 @@ An original static wedding invitation for 15–16 January 2027. The production f
 - Six selected personal photographs in `assets/photos`, preserved byte-for-byte from the new uploads. Each appears once on the page; all six open in the same accessible full-resolution viewer.
 - The earlier D21 pre-wedding set is removed from the current site and current branch so the couple can reserve those pictures for their separate countdown plans. Git history is not rewritten.
 - Warm ivory double doors against a floral wedding setting, with a small burgundy R&J mark, a softly recessed frame and simple brass pulls. Both the entire doorway and the prominent “Enter our celebration” button open the invitation, with immediate “Opening…” feedback. Both controls support keyboard activation; Escape dismisses immediately, and direct section links bypass the entrance. There is no visible Skip entrance control.
-- A prominent countdown at the very top of the invitation, calculated against the ceremony at 18:30 IST on 16 January 2027. There is no header, desktop navigation or mobile menu.
+- A prominent countdown at the very top of the invitation, calculated against the ceremony at 18:30 local time on 16 January 2027. There is no header, desktop navigation or mobile menu.
 - Animated date reveal, photographic story, six-function schedule, keyboard-accessible photo viewer, venue map and directions.
 - Video section, film navigation, player, selection controls and playback code removed at the couple’s request. The page loads no video.
 - An original transparent R&J monogram on the entrance gates, date seal, closing and footer.

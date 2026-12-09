@@ -17,24 +17,16 @@
   <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/sunset-together.jpeg" as="image">
   <link rel="preload" as="image" href="assets/brand/rj-monogram.png">
-  <link rel="stylesheet" href="styles.css?v=20261209-floral-type">
+  <link rel="stylesheet" href="styles.css?v=20261209-monogram">
   <script src="app.js?v=20261209-mosaic" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to the invitation</a>
-  <dialog class="wedding-entrance" id="wedding-entrance" aria-labelledby="entrance-title" aria-describedby="entrance-description">
-    <div class="floral-welcome">
-      <div class="family-card">
-        <div class="crest-rule"><img class="family-crest" src="assets/brand/rj-monogram.png" alt="" width="1312" height="1199"></div>
-        <h2 id="entrance-title">Kadhi &amp; Shah families</h2>
-        <p class="family-intro" id="entrance-description">invite you to celebrate the wedding of</p>
-        <div class="family-names">
-          <p><strong>Raj Kadhi</strong><span>Son of Madhuben and<br> Chandreshbhai Ramaniklal Kadhi</span></p>
-          <i aria-hidden="true">&amp;</i>
-          <p><strong>Juhi Shah</strong><span>Daughter of Late Shrutiben and<br> Prakashbhai Chandrakantbhai Shah</span></p>
-        </div>
-        <button class="gate-trigger" id="open-doors" type="button" autofocus>Unfold the celebration</button>
-      </div>
+  <dialog class="wedding-entrance" id="wedding-entrance" aria-labelledby="entrance-title">
+    <div class="stationery-cover">
+      <img class="cover-monogram" src="assets/brand/rj-monogram.png" alt="" width="1312" height="1199">
+      <h2 id="entrance-title">Raj <em>&amp;</em> Juhi</h2>
+      <button class="gate-trigger" id="open-doors" type="button" autofocus>Unfold the celebration</button>
     </div>
   </dialog>
   <section class="arrival-countdown" id="ceremony-countdown" aria-labelledby="countdown-heading">
@@ -66,8 +58,13 @@
     </div>
 
     <section class="invitation section-pad" aria-labelledby="invitation-title">
-      <p class="eyebrow reveal">With hearts full of love</p>
-      <h2 class="reveal" id="invitation-title">Of all the days,<br><em>we get this one.</em></h2>
+      <h2 class="reveal" id="invitation-title">Kadhi &amp; Shah families</h2>
+      <p class="family-intro reveal">invite you to celebrate the wedding of</p>
+      <div class="family-names reveal">
+        <p><strong>Raj Kadhi</strong><span>Son of Madhuben and<br> Chandreshbhai Ramaniklal Kadhi</span></p>
+        <i aria-hidden="true">&amp;</i>
+        <p><strong>Juhi Shah</strong><span>Daughter of Late Shrutiben and<br> Prakashbhai Chandrakantbhai Shah</span></p>
+      </div>
       <p class="invitation-copy reveal">Two days of laughter, a little dancing, and a lifetime about to begin. We would love to have you beside us as we celebrate our wedding.</p>
       <div class="fine-rule reveal" aria-hidden="true"><span>R & J</span></div>
     </section>

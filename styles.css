@@ -124,57 +124,57 @@ main:focus{outline:none}
 .wedding-entrance{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent;color:var(--wine);opacity:1;transition:opacity .55s ease .45s;isolation:isolate}
 .wedding-entrance:not([open]){display:none}
 .wedding-entrance::backdrop{background:transparent}
-.entrance-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .wedding-entrance[open] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  background: #f8f4ec;
-  overflow-y: auto;
-}
-.floral-welcome {
-  min-height: 100%;
-  display: grid;
   place-items: center;
-  padding: clamp(16px, 4svh, 52px) 18px;
-  background: #eee0cb url('assets/entrance/wedding-garden-desktop.webp') center / cover;
+  padding: clamp(16px, 5vw, 64px);
+  overflow: auto;
+  background: #e9e1d7;
 }
-.family-card {
-  width: min(100%, 950px);
-  text-align: center;
-  padding: clamp(18px, 4svh, 48px) 16px;
-  background: radial-gradient(ellipse, #fff7e9e8 0%, #fff7e9b8 46%, transparent 74%);
+.stationery-cover {
+  width: min(100%, 750px);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(21px, 5svh, 45px);
+  padding: clamp(35px, 9svh, 88px) 22px;
+  background: #faf6ee;
+  border: 1px solid #d0bc9e;
+  box-shadow: 0 8px 32px #46363114;
 }
-.crest-rule, .family-names { display: flex; align-items: center; justify-content: center; }
-.crest-rule { gap: 18px; margin: 0 auto clamp(12px, 2.4svh, 26px); }
-.crest-rule::before, .crest-rule::after {
-  content: ''; width: clamp(32px, 6vw, 80px); height: 1px;
-  background: linear-gradient(90deg, transparent, #91795d);
+.stationery-cover::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #d9c9b4;
+  pointer-events: none;
 }
-.crest-rule::after { transform: rotate(180deg); }
-.family-crest { width: clamp(48px, 8svh, 85px); height: auto; }
-.family-card h2 { color: #48303a; font: 500 clamp(24px, 3vw, 43px)/1.1 var(--serif); letter-spacing: -.02em; }
-.family-intro { margin-top: 6px; color: #503f39; font: 400 14px/1.4 var(--sans); }
-.family-names { gap: clamp(16px, 3vw, 48px); margin: clamp(22px, 5svh, 58px) auto; }
+.cover-monogram { width: clamp(58px, 12svh, 104px); height: auto; }
+.stationery-cover h2 { font: 500 clamp(42px, 9vw, 96px)/1 var(--serif); text-align: center; }
+.stationery-cover h2 em { color: #866a50; }
+.stationery-cover .gate-trigger { position: relative; }
+.family-intro { margin-top: 10px; color: var(--muted); }
+.invitation #invitation-title { font-size: clamp(37px, 5.6vw, 72px); }
+.family-names {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 4vw, 55px);
+  margin: clamp(26px, 5vw, 58px) auto;
+}
 .family-names p { flex: 1; max-width: 315px; }
-.family-names strong { display: block; font: italic 500 clamp(40px, 5vw, 74px)/1.05 var(--serif); color: #50303c; }
-.family-names span { display:block; margin-top: 10px; font: 400 clamp(14px,1.25vw,17px)/1.55 var(--sans); color: #483a35; }
+.family-names strong { display: block; font: italic 500 clamp(37px, 5vw, 60px)/1.05 var(--serif); color: var(--wine); }
+.family-names span { display: block; margin-top: 8px; font-size: clamp(14px, 1.5vw, 16px); color: var(--muted); }
 .family-names i { color: #785c45; font: italic 400 34px/1 var(--serif); }
 .wedding-entrance.is-opening { opacity: 0; pointer-events: none; }
-@media (max-width: 760px) and (orientation: portrait) {
-  .floral-welcome { padding: 14px; background-image: url('assets/entrance/wedding-garden-mobile.webp'); }
-  .family-card { padding-inline: 5px; background: radial-gradient(ellipse, #fff7e9e8, #fff7e9bd 55%, transparent 77%); }
-  .family-names { flex-direction: column; gap: 8px; margin: clamp(16px, 3.5svh, 36px) auto; }
-  .family-names strong { font-size: clamp(38px, 6.8svh, 60px); }
-  .family-names span { margin-top: 4px; line-height: 1.35; }
+@media (max-width: 620px) {
+  .family-names { flex-direction: column; gap: 12px; }
   .family-names i { font-size: 25px; }
 }
-@media (max-height: 520px) and (orientation: landscape) {
-  .floral-welcome { padding-block: 8px; }
-  .family-card { padding: 6px clamp(24px, 7vw, 80px); }
-  .crest-rule { margin-bottom: 4px; }
-  .family-crest { width: 38px; }
-  .family-names { margin: 12px auto; }
-  .family-names strong { font-size: 36px; }
+@media (max-height: 480px) {
+  .wedding-entrance[open] { padding: 12px; }
+  .stationery-cover { gap: 16px; padding: 24px 20px; }
+  .stationery-cover h2 { font-size: clamp(40px, 10svh, 54px); }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}
 

@@ -141,10 +141,12 @@ main:focus{outline:none}
   gap: var(--cover-gap);
   padding: var(--cover-inset) 16px;
   color: #fff2da;
-  background: radial-gradient(ellipse at top, #304d3f, #1c342b 72%);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), #281b2470 50%, #c6a66b50 calc(50% + 1px), transparent calc(50% + 2px)),
+    radial-gradient(ellipse at top, #694956, #402b36 72%);
   border: 1px solid #c6a66b;
   border-radius: 50% 50% 4px 4px / 25% 25% 4px 4px;
-  box-shadow: 0 0 0 4px #294438, 0 0 0 5px #dbc495, 0 14px 42px #35281959;
+  box-shadow: 0 0 0 4px #513744, 0 0 0 5px #dbc495, 0 14px 42px #35281959;
 }
 .stationery-cover::before {
   content: '';
@@ -167,7 +169,7 @@ main:focus{outline:none}
   min-height: 44px;
   background: #eed6a7;
   border-color: #eed6a7;
-  color: #25362c;
+  color: #422b36;
 }
 .stationery-cover .gate-trigger:hover { background: #f9e6c0; }
 .stationery-cover .gate-trigger:focus-visible { outline: 2px solid #f9e6c0; outline-offset: 4px; }
@@ -449,7 +451,7 @@ main:focus{outline:none}
 
 .date-experience { min-width: 0; width: 100%; }
 .calendar-reveal {
-  --calendar-ink: #213b31;
+  --calendar-ink: #49323e;
   --calendar-gold: #a37a38;
   --calendar-rule: #d9c8ac;
   width: min(100%, 450px);
@@ -465,7 +467,7 @@ main:focus{outline:none}
   padding: 10px 0 12px;
   border-bottom: 1px solid #c6a66b;
   border-radius: 3px 3px 0 0;
-  background: radial-gradient(ellipse at top, #304d3f, #1c342b 76%);
+  background: radial-gradient(ellipse at top, #694956, #402b36 76%);
 }
 .calendar-fields label {
   min-width: 0;
@@ -500,7 +502,7 @@ main:focus{outline:none}
 .scroll-sheet > .calendar-fields, .scroll-sheet > .calendar-pages { margin-inline: 7px; }
 .calendar-reveal .scroll-pull {
   display: grid; justify-items: center; gap: 6px; margin: 0 auto; padding: 0 14px 10px;
-  color: #294438; border: 0; background: transparent; cursor: grab; touch-action: none;
+  color: #513744; border: 0; background: transparent; cursor: grab; touch-action: none;
   font: italic 600 21px/1.2 var(--serif);
 }
 .scroll-pull::before { content: ''; width: 1px; height: 16px; background: #98733e; }
@@ -603,7 +605,7 @@ main:focus{outline:none}
   gap: 10px;
   padding: clamp(18px, 2.4vw, 30px) 14px;
   text-align: center;
-  background: radial-gradient(ellipse at top, #304d3f, #1c342b 76%);
+  background: radial-gradient(ellipse at top, #694956, #402b36 76%);
   border-bottom: 1px solid #c6a66b;
 }
 .countdown-intro .eyebrow {

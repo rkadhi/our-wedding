@@ -532,6 +532,12 @@ main:focus{outline:none}
   overflow: visible;
   pointer-events: none;
 }
+.calendar-month.is-pending .calendar-wedding-day { font-weight: inherit; color: inherit; }
+.calendar-month.is-pending .calendar-wedding-day svg { opacity: 0; }
+.calendar-month.is-roaming .calendar-wedding-day svg {
+  opacity: 1;
+  transition: translate 85ms ease-in-out;
+}
 .calendar-wedding-day path {
   fill: none;
   stroke: var(--calendar-gold);

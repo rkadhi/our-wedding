@@ -96,7 +96,12 @@
   dateFields.forEach(field => {field.value = '—';});
   const calendarLink = $('#add-to-calendar');
   const calendarMonth = $('#calendar-month');
+  const weddingDay = calendarMonth.querySelector('.calendar-wedding-day');
+  const heart = weddingDay.querySelector('svg');
+  const days = Array.from(calendarMonth.querySelectorAll('tbody td')).filter(cell => cell.textContent.trim());
+  const heartRoute = [1, 2, 8, 7, 14, 21, 22, 23, 17, 9, 15];
   const sheet = $('#scroll-sheet');
+  calendarMonth.classList.add('is-pending');
   sheet.style.height = '0px';
   sheet.inert = true;
   revealButton.hidden = false;
@@ -129,6 +134,14 @@
     async function turnPages(field, index) {
       const turns = 7 + index * 2;
       for (let turn = 0; turn < turns && !reducedMotion.matches; turn++) {
+        if (index === 2) {
+          const target = days[heartRoute[turn % heartRoute.length] - 1].getBoundingClientRect();
+          const home = weddingDay.getBoundingClientRect();
+          const x = target.left + target.width / 2 - home.left - home.width / 2;
+          const y = target.top + target.height / 2 - home.top - home.height / 2;
+          heart.style.translate = x + 'px ' + y + 'px';
+          calendarMonth.classList.add('is-roaming');
+        }
         field.value = wheels[index][(turn * 5 + index) % wheels[index].length];
         await field.animate([
           {transform: 'translateY(5px)', opacity: .6},
@@ -140,6 +153,8 @@
     }
     Promise.all([opening, ...dateFields.map(turnPages)]).then(() => {
       sheet.inert = false;
+      heart.style.removeProperty('translate');
+      calendarMonth.classList.remove('is-pending', 'is-roaming');
       calendarMonth.classList.add('is-revealed');
       calendarMonth.removeAttribute('aria-hidden');
       status.textContent = 'Saturday, ' + finalDate.join(' ') + '.';

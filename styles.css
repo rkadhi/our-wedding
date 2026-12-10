@@ -195,7 +195,7 @@ main:focus{outline:none}
   filter: brightness(0) saturate(100%) invert(89%) sepia(28%) saturate(487%) hue-rotate(341deg); }
 .door-word {
   position: absolute;
-  top: 46%;
+  top: 33%;
   display: grid;
   place-items: center;
   width: clamp(49px, 14vw, 84px);
@@ -210,10 +210,10 @@ main:focus{outline:none}
   pointer-events: none;
   text-shadow: 0 1px 2px #24111c;
 }
-.door-word-left {left: 23%}
-.door-word-right {left: 77%}
-.stationery-cover .door-monogram { position:absolute; top:46%; left:50%; transform:translate(-50%, -50%); }
-.stationery-cover .door-pulls { position:absolute; top:66%; left:50%; transform:translateX(-50%); }
+.door-word-left {left: 31%}
+.door-word-right {left: 69%}
+.stationery-cover .door-monogram { position:absolute; top:53%; left:50%; transform:translate(-50%, -50%); }
+.stationery-cover .door-pulls { position:absolute; top:71%; left:50%; transform:translateX(-50%); }
 .door-toran {position:absolute; inset:0; pointer-events:none; z-index:1;}
 .door-toran .toran-flower {
   position:absolute; left:var(--x); top:var(--y);
@@ -296,6 +296,9 @@ main:focus{outline:none}
 @media (max-height: 480px) {
   .wedding-entrance[open] { padding: 12px; }
   .stationery-cover { --cover-inset: 28px; --cover-gap: 8px; min-height: min(70svh, calc(100svh - 98px)); }
+  .door-word { top: 32%; width: 62px; font-size: 21px; }
+  .stationery-cover .door-monogram { --logo-width: 55px; top: 55%; }
+  .stationery-cover .door-pulls { top: 75%; }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}
 

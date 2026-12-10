@@ -130,57 +130,47 @@ main:focus{outline:none}
   overflow: auto;
   background: linear-gradient(#30261e1c, #30261e54), #bd9a76 url('assets/entrance/wedding-garden-desktop.webp') center / cover;
 }
-.entrance-group {
-  width: min(100%, 400px);
+.stationery-cover {
+  --cover-inset: clamp(32px, 5.5svh, 48px);
+  --cover-gap: clamp(12px, 2.2svh, 20px);
+  --logo-width: clamp(50px, 11svh, 88px);
+  width: min(100%, 510px);
+  position: relative;
   display: grid;
   justify-items: center;
-  padding: clamp(16px, 3svh, 32px) clamp(16px, 4vw, 36px);
-  border: 1px solid #bfa675;
-  border-radius: 3px;
-  background: #213b30;
-  color: #fff3da;
-  box-shadow: 0 12px 40px #23191130;
-  text-align: center;
+  gap: var(--cover-gap);
+  padding: var(--cover-inset) 16px;
+  color: #fff2da;
+  background: radial-gradient(ellipse at top, #304d3f, #1c342b 72%);
+  border: 1px solid #c6a66b;
+  border-radius: 50% 50% 4px 4px / 25% 25% 4px 4px;
+  box-shadow: 0 0 0 4px #294438, 0 0 0 5px #dbc495, 0 14px 42px #35281959;
 }
-.cover-blessing { color: #ead1a1; font-size: clamp(13px, 2svh, 17px); }
-.entrance-group h2 { margin: 4px 0 clamp(14px, 2.6svh, 25px); font: 500 clamp(36px, 6svh, 55px)/1 var(--serif); }
-.entrance-group h2 em { color: #dfbd80; }
-.stationery-cover {
-  width: min(100%, 31svh, 290px);
-  aspect-ratio: 3 / 4;
+.stationery-cover::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #c6a66b70;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.cover-monogram { width: var(--logo-width); height: auto;
+  /* Offset the transparent edges of the monogram so the visible ink sets the spacing. */
+  margin-block: calc(-.199 * var(--logo-width)) calc(-.152 * var(--logo-width));
+  filter: brightness(0) saturate(100%) invert(89%) sepia(28%) saturate(487%) hue-rotate(341deg); }
+.cover-blessing { font-size: clamp(14px, 2.2svh, 18px); color: #efd49b; }
+.stationery-cover h2 { font: 500 clamp(45px, 10vw, 86px)/.95 var(--serif); text-align: center; }
+.stationery-cover h2 em { color: #e3be80; }
+.stationery-cover .gate-trigger {
   position: relative;
-  perspective: 1000px;
-  background: #172a22;
-  outline: 2px solid #b69b6c;
-  box-shadow: 0 4px 12px #111e194a;
+  margin-top: calc(var(--cover-inset) - var(--cover-gap));
+  min-height: 44px;
+  background: #eed6a7;
+  border-color: #eed6a7;
+  color: #25362c;
 }
-.door-panel {
-  position: absolute;
-  inset-block: 0;
-  width: 50%;
-  background: url('assets/entrance/carved-haveli-doors.webp') left center / 200% 100% no-repeat;
-  backface-visibility: hidden;
-  transition: transform .92s cubic-bezier(.45,.05,.25,1);
-}
-.door-left { left: 0; transform-origin: left center; }
-.door-right { right: 0; background-position: right center; transform-origin: right center; }
-.door-seal {
-  position: absolute;
-  left: 50%; top: 39%;
-  transform: translate(-50%, -50%);
-  width: 20%; aspect-ratio: 1;
-  display: grid; place-items: center;
-  border: 1px solid #cfb17c; border-radius: 50%;
-  background: #254133; box-shadow: 0 2px 5px #31231755;
-  transition: opacity .16s ease;
-}
-.door-seal img { width: 80%; filter: brightness(0) saturate(100%) invert(89%) sepia(28%) saturate(487%) hue-rotate(341deg); }
-.is-opening .door-seal { opacity: 0; }
-.is-opening .door-left { transform: rotateY(-82deg); }
-.is-opening .door-right { transform: rotateY(82deg); }
-.entrance-group .gate-trigger { margin-top: clamp(20px, 3.4svh, 32px); min-height: 44px; color: #25362c; background: #eed6a7; border-color: #eed6a7; }
-.entrance-group .gate-trigger:hover { background: #f9e6c0; }
-.entrance-group .gate-trigger:focus-visible { outline: 2px solid #f9e6c0; outline-offset: 4px; }
+.stationery-cover .gate-trigger:hover { background: #f9e6c0; }
+.stationery-cover .gate-trigger:focus-visible { outline: 2px solid #f9e6c0; outline-offset: 4px; }
 @media (orientation: portrait) {
   .wedding-entrance[open] {
     background-image: linear-gradient(#30261e14, #30261e40), url('assets/entrance/wedding-garden-mobile.webp');
@@ -205,7 +195,8 @@ main:focus{outline:none}
 }
 @media (max-height: 480px) {
   .wedding-entrance[open] { padding: 12px; }
-  .entrance-group { padding-block: 12px; }
+  .stationery-cover { --cover-inset: 26px; --cover-gap: 8px; }
+  .stationery-cover h2 { font-size: clamp(40px, 10svh, 54px); }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}
 

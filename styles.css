@@ -153,7 +153,9 @@ main:focus{outline:none}
 .door-hit:focus-visible { outline: 3px solid #f9e6c0; outline-offset: 5px; }
 .stationery-cover {
   --cover-inset: clamp(48px, 10.5svh, 92px);
-  --door-lettering-top: 33%;
+  --door-lettering-top: 30%;
+  --door-seal-top: 50%;
+  --door-word-size: clamp(22px, 6vw, 36px);
   --cover-gap: clamp(12px, 2.2svh, 20px);
   min-height: clamp(320px, 73svh, 640px);
   width: min(100%, 510px);
@@ -205,7 +207,8 @@ main:focus{outline:none}
   min-width: 52px;
   color: #f0cd8b;
   padding: 2px 7px 5px;
-  font-size: clamp(22px, 6vw, 36px);
+  font-size: var(--door-word-size);
+  line-height: 1.15;
 }
 .door-word-left { left: 35%; }
 .door-word-right { left: 65%; }
@@ -235,8 +238,14 @@ main:focus{outline:none}
   border-radius: 2px;
   pointer-events: none;
 }
-.stationery-cover .door-monogram { position:absolute; top:53%; left:50%; transform:translate(-50%, -50%); }
-.stationery-cover .door-pulls { position:absolute; top:71%; left:50%; transform:translateX(-50%); }
+.stationery-cover .door-monogram { position:absolute; top:var(--door-seal-top); left:50%; transform:translate(-50%, -50%); }
+.stationery-cover .door-pulls {
+  position: absolute;
+  /* Mirror the lettering's bottom edge across the seal's center. */
+  top: calc(2 * var(--door-seal-top) - var(--door-lettering-top) - .575 * var(--door-word-size) - 7.5px);
+  left: 50%;
+  transform: translateX(-50%);
+}
 .door-toran {position:absolute; inset:0; pointer-events:none; z-index:1;}
 .door-toran .toran-flower {
   position:absolute; left:var(--x); top:var(--y);
@@ -319,10 +328,8 @@ main:focus{outline:none}
 @media (max-height: 480px) {
   .wedding-entrance[open] { padding: 12px; }
   .stationery-cover { --cover-inset: 28px; --cover-gap: 8px; min-height: min(70svh, calc(100svh - 98px)); }
-  .stationery-cover { --door-lettering-top: 32%; }
-  .door-word { font-size: 21px; }
-  .stationery-cover .door-monogram { --logo-width: 55px; top: 55%; }
-  .stationery-cover .door-pulls { top: 75%; }
+  .stationery-cover { --door-lettering-top: 29%; --door-seal-top: 51%; --door-word-size: 21px; }
+  .stationery-cover .door-monogram { --logo-width: 55px; }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}
 

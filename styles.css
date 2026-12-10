@@ -130,6 +130,27 @@ main:focus{outline:none}
   overflow: auto;
   background: linear-gradient(#30261e1c, #30261e54), #bd9a76 url('assets/entrance/wedding-garden-desktop.webp') center / cover;
 }
+.entrance-group { width: min(100%, 510px); text-align: center; }
+.door-frame { display: grid; }
+.door-frame .stationery-cover { grid-area: 1 / 1; }
+.door-inlay { position: absolute; inset: 14px 17px; pointer-events: none; }
+.door-inlay::before, .door-inlay::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: calc(50% - 6px);
+  border: 1px solid #d3b47f5c; box-shadow: inset 0 0 0 3px #301f2a3d;
+}
+.door-inlay::before { left: 0; border-radius: 100% 0 2px 2px / 26% 0 2px 2px; }
+.door-inlay::after { right: 0; border-radius: 0 100% 2px 2px / 0 26% 2px 2px; }
+.door-pulls { display: flex; gap: 16px; margin-top: 4px; }
+.door-pulls::before, .door-pulls::after {
+  content: ''; width: 14px; height: 19px; border: 3px solid #cdad75;
+  border-top-color: #f1d899; border-radius: 50%; box-shadow: 0 -3px 0 -1px #977544, 0 2px 3px #231720;
+}
+.stationery-cover > :is(h2, p, img, .door-pulls) { position: relative; }
+.stationery-cover .door-hit {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0;
+  border: 0; border-radius: inherit; background: transparent; cursor: pointer;
+}
+.door-hit:focus-visible { outline: 3px solid #f9e6c0; outline-offset: 5px; }
 .stationery-cover {
   --cover-inset: clamp(32px, 5.5svh, 48px);
   --cover-gap: clamp(12px, 2.2svh, 20px);
@@ -163,16 +184,16 @@ main:focus{outline:none}
 .cover-blessing { font-size: clamp(14px, 2.2svh, 18px); color: #efd49b; }
 .stationery-cover h2 { font: 500 clamp(45px, 10vw, 86px)/.95 var(--serif); text-align: center; }
 .stationery-cover h2 em { color: #e3be80; }
-.stationery-cover .gate-trigger {
+.entrance-group .gate-trigger {
   position: relative;
-  margin-top: calc(var(--cover-inset) - var(--cover-gap));
+  margin-top: clamp(24px, 4svh, 38px);
   min-height: 44px;
   background: #eed6a7;
   border-color: #eed6a7;
   color: #422b36;
 }
-.stationery-cover .gate-trigger:hover { background: #f9e6c0; }
-.stationery-cover .gate-trigger:focus-visible { outline: 2px solid #f9e6c0; outline-offset: 4px; }
+.entrance-group .gate-trigger:hover { background: #f9e6c0; }
+.entrance-group .gate-trigger:focus-visible { outline: 2px solid #f9e6c0; outline-offset: 4px; }
 @media (orientation: portrait) {
   .wedding-entrance[open] {
     background-image: linear-gradient(#30261e14, #30261e40), url('assets/entrance/wedding-garden-mobile.webp');

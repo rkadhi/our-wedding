@@ -24,14 +24,14 @@
     rightLeaf.inert = true;
     rightLeaf.setAttribute('aria-hidden', 'true');
     rightLeaf.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
-    rightLeaf.querySelector('[autofocus]').removeAttribute('autofocus');
     rightLeaf.classList.add('cover-right');
-    entrance.append(rightLeaf);
+    cover.after(rightLeaf);
     entrance.classList.add('is-opening');
     openDoors.setAttribute('aria-disabled', 'true');
     openDoors.setAttribute('aria-label', 'Opening the invitation');
     entranceTimeout = window.setTimeout(finishEntrance, 1150);
   }
+  entrance.querySelector('.door-hit').addEventListener('click', () => enterInvitation());
   openDoors.addEventListener('click', () => enterInvitation());
   entrance.addEventListener('cancel', event => {event.preventDefault(); enterInvitation(true);});
   entrance.addEventListener('close', () => document.body.classList.remove('entrance-pending'));

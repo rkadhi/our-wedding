@@ -98,8 +98,14 @@
   const calendarMonth = $('#calendar-month');
   const weddingDay = calendarMonth.querySelector('.calendar-wedding-day');
   const heart = weddingDay.querySelector('svg');
-  const days = Array.from(calendarMonth.querySelectorAll('tbody td')).filter(cell => cell.textContent.trim());
-  const heartRoute = [7, 8, 9, 15];
+  const candidates = Array.from(calendarMonth.querySelectorAll('tbody td')).filter(cell => {
+    const day = Number(cell.textContent.trim());
+    return day && ![7, 8, 9, Number(finalDate[0])].includes(day);
+  });
+  const heartRoute = Array.from({length: 4}, () => {
+    const index = Math.floor(Math.random() * candidates.length);
+    return candidates.splice(index, 1)[0];
+  });
   const sheet = $('#scroll-sheet');
   calendarMonth.classList.add('is-pending');
   sheet.style.height = '0px';
@@ -135,7 +141,7 @@
       const turns = 7 + index * 2;
       for (let turn = 0; turn < turns && !reducedMotion.matches; turn++) {
         if (index === 2 && turn % 3 === 0) {
-          const target = days[heartRoute[turn / 3] - 1].getBoundingClientRect();
+          const target = heartRoute[turn / 3].getBoundingClientRect();
           const home = weddingDay.getBoundingClientRect();
           const x = target.left + target.width / 2 - home.left - home.width / 2;
           const y = target.top + target.height / 2 - home.top - home.height / 2;
@@ -147,7 +153,7 @@
           {transform: 'translateY(5px)', opacity: .6},
           {transform: 'translateY(0)', opacity: 1, offset: .48},
           {transform: 'translateY(-4px)', opacity: .7}
-        ], {duration: 180 + turn * 6, easing: 'ease-in-out'}).finished;
+        ], {duration: 155 + turn * 5, easing: 'ease-in-out'}).finished;
       }
       field.value = finalDate[index];
     }
@@ -155,7 +161,7 @@
       if (!reducedMotion.matches) {
         const lastPosition = getComputedStyle(heart).translate;
         await heart.animate([{translate: lastPosition}, {translate: '0px 0px'}],
-          {duration: 400, easing: 'ease-in-out'}).finished;
+          {duration: 350, easing: 'ease-in-out'}).finished;
       }
       sheet.inert = false;
       heart.style.removeProperty('translate');

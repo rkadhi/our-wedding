@@ -152,7 +152,7 @@ main:focus{outline:none}
 }
 .door-hit:focus-visible { outline: 3px solid #f9e6c0; outline-offset: 5px; }
 .stationery-cover {
-  --cover-inset: clamp(32px, 5.5svh, 48px);
+  --cover-inset: clamp(48px, 10.5svh, 92px);
   --cover-gap: clamp(12px, 2.2svh, 20px);
   --logo-width: clamp(50px, 11svh, 88px);
   width: min(100%, 510px);
@@ -234,7 +234,7 @@ main:focus{outline:none}
 }
 @media (max-height: 480px) {
   .wedding-entrance[open] { padding: 12px; }
-  .stationery-cover { --cover-inset: 26px; --cover-gap: 8px; }
+  .stationery-cover { --cover-inset: 36px; --cover-gap: 8px; }
   .stationery-cover h2 { font-size: clamp(40px, 10svh, 54px); }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}

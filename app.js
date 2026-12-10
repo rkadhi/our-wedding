@@ -19,6 +19,14 @@
     if (immediately || reducedMotion.matches) {finishEntrance(); return;}
     if (entranceOpening) return;
     entranceOpening = true;
+    const cover = entrance.querySelector('.stationery-cover');
+    const rightLeaf = cover.cloneNode(true);
+    rightLeaf.inert = true;
+    rightLeaf.setAttribute('aria-hidden', 'true');
+    rightLeaf.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+    rightLeaf.querySelector('[autofocus]').removeAttribute('autofocus');
+    rightLeaf.classList.add('cover-right');
+    entrance.append(rightLeaf);
     entrance.classList.add('is-opening');
     openDoors.setAttribute('aria-disabled', 'true');
     openDoors.setAttribute('aria-label', 'Opening the invitation');

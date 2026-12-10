@@ -188,7 +188,23 @@ main:focus{outline:none}
 .family-names strong { display: block; font: italic 500 clamp(37px, 5vw, 60px)/1.05 var(--serif); color: var(--wine); }
 .family-names span { display: block; margin-top: 8px; font-size: clamp(14px, 1.5vw, 16px); color: var(--muted); }
 .family-names i { color: #785c45; font: italic 400 34px/1 var(--serif); }
-.wedding-entrance.is-opening { opacity: 0; pointer-events: none; }
+.wedding-entrance.is-opening { opacity: 0; pointer-events: none; overflow: hidden; }
+.wedding-entrance.is-opening .stationery-cover {
+  grid-area: 1 / 1;
+  clip-path: inset(-60px 50% -60px -60px);
+  transform-origin: left center;
+  --opening-angle: -78deg;
+  animation: unfold-cover .94s cubic-bezier(.42,.04,.26,1) both;
+}
+.wedding-entrance.is-opening .cover-right {
+  clip-path: inset(-60px -60px -60px 50%);
+  transform-origin: right center;
+  --opening-angle: 78deg;
+}
+@keyframes unfold-cover {
+  from { transform: perspective(1000px) rotateY(0deg); }
+  to { transform: perspective(1000px) rotateY(var(--opening-angle)); }
+}
 @media (max-width: 620px) {
   .family-names { flex-direction: column; gap: 12px; }
   .family-names i { font-size: 25px; }

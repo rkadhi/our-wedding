@@ -472,20 +472,27 @@ main:focus{outline:none}
   font: 600 clamp(23px, 3vw, 38px)/1 var(--serif);
   font-variant-numeric: lining-nums tabular-nums;
 }
-.calendar-pages { position: relative; perspective: 800px; }
-.calendar-leaf {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: #f6eddb;
-  border: 1px solid var(--calendar-rule);
-  border-top: 0;
-  transform-origin: top;
+.calendar-reveal { position: relative; border: 0; padding: 0 10px; background: transparent; box-shadow: none; }
+.calendar-reveal::before, .scroll-rod {
+  content: '';
+  display: block;
+  height: 11px;
+  border-radius: 8px;
+  background: linear-gradient(#876739, #eddaaa 35%, #c5a267 68%, #82623a);
 }
-.calendar-leaf::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--calendar-rule); }
-.calendar-leaf img { width: clamp(88px, 15vw, 134px); }
+.scroll-sheet { overflow: hidden; background: #fffaf0; }
+.scroll-sheet > .calendar-fields, .scroll-sheet > .calendar-pages { margin-inline: 7px; }
+.calendar-reveal .scroll-pull {
+  display: grid; justify-items: center; gap: 6px; margin: 0 auto; padding: 0 14px 10px;
+  color: #294438; border: 0; background: transparent; cursor: grab; touch-action: none;
+  font: italic 600 21px/1.2 var(--serif);
+}
+.scroll-pull::before { content: ''; width: 1px; height: 16px; background: #98733e; }
+.scroll-tassel { width: 13px; height: 25px; margin-top: -7px; border-top: 5px solid #ab8953;
+  background: repeating-linear-gradient(90deg,#725034 0 1px,#b79865 1px 3px);
+  clip-path: polygon(38% 0,62% 0,74% 27%,65% 34%,100% 95%,50% 100%,0 95%,35% 34%,26% 27%); }
+.calendar-reveal:has(.scroll-pull:not([hidden]))::before { box-shadow: 0 4px 8px #5b45272b; }
+.calendar-response:has(#add-to-calendar[hidden]) { min-height: 0; margin: 0; }
 .calendar-month {
   width: 100%;
   table-layout: fixed;
@@ -622,4 +629,11 @@ main:focus{outline:none}
   .sunset-hero { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; max-height: none; }
   .sunset-hero .hero-media { position: relative; inset: auto; width: 100%; aspect-ratio: 4 / 5; max-height: 580px; }
   .sunset-hero .hero-media::after { display: none; }
+}
+
+@media (max-width:760px) {
+  .function-cards { display: flex; gap: 0; padding-inline: 0; scroll-snap-type: x mandatory; }
+  .function-cards::before, .function-cards::after { content: ''; flex: 0 0 10%; }
+  .function-cards .function-card { flex: 0 0 80%; scroll-snap-align: center; scale: .93; transition: scale .3s ease; }
+  .function-cards .function-card.is-centered { scale: 1; }
 }

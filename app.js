@@ -53,6 +53,15 @@
 
   const mobileCards = window.matchMedia('(max-width: 760px)');
   document.querySelectorAll('.function-cards').forEach(row => {
+    const cards = Array.from(row.children);
+    const markCentered = () => {
+      const center = row.getBoundingClientRect().left + row.clientWidth / 2;
+      const distance = card => Math.abs(card.getBoundingClientRect().left + card.getBoundingClientRect().width / 2 - center);
+      const active = cards.reduce((best, card) => distance(card) < distance(best) ? card : best);
+      cards.forEach(card => card.classList.toggle('is-centered', card === active));
+    };
+    row.addEventListener('scroll', markCentered, {passive: true});
+    new ResizeObserver(markCentered).observe(row);
     let resumeAt = 0;
     const delayAutoplay = () => {resumeAt = Date.now() + 10000;};
     for (const event of ['pointerdown', 'pointerup', 'pointercancel', 'wheel', 'keydown']) {
@@ -67,8 +76,8 @@
 
       const maxScroll = row.scrollWidth - row.clientWidth;
       if (maxScroll <= 1) return;
-      const firstLeft = row.firstElementChild.getBoundingClientRect().left;
-      const next = Array.from(row.children, card => Math.min(card.getBoundingClientRect().left - firstLeft, maxScroll))
+      const firstLeft = row.firstElementChild.offsetLeft;
+      const next = Array.from(row.children, card => Math.min(card.offsetLeft - firstLeft, maxScroll))
         .find(left => left > row.scrollLeft + 2);
       row.scrollTo({left: next ?? 0, behavior: 'smooth'});
     }, 5000);
@@ -87,13 +96,35 @@
   dateFields.forEach(field => {field.value = '—';});
   const calendarLink = $('#add-to-calendar');
   const calendarMonth = $('#calendar-month');
-  const calendarLeaf = $('#calendar-leaf');
-  calendarLeaf.hidden = false;
-  calendarMonth.setAttribute('aria-hidden', 'true');
+  const sheet = $('#scroll-sheet');
+  sheet.style.height = '0px';
+  sheet.inert = true;
   revealButton.hidden = false;
+  let pullStart;
+  revealButton.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || revealButton.disabled) return;
+    pullStart = event.clientY;
+    revealButton.setPointerCapture(event.pointerId);
+  });
+  revealButton.addEventListener('pointermove', event => {
+    if (pullStart === undefined || !event.isPrimary) return;
+    const distance = Math.max(0, event.clientY - pullStart);
+    sheet.style.height = Math.min(distance, 80) + 'px';
+    if (distance >= 54) revealButton.click();
+  });
+  revealButton.addEventListener('lostpointercapture', () => {
+    pullStart = undefined;
+    if (!revealButton.disabled) sheet.style.height = '0px';
+  });
   revealButton.addEventListener('click', () => {
-    if (revealButton.getAttribute('aria-disabled') === 'true') return;
-    revealButton.setAttribute('aria-disabled', 'true');
+    pullStart = undefined;
+    const transferFocus = document.activeElement === revealButton;
+    revealButton.disabled = true;
+    const opening = reducedMotion.matches ? Promise.resolve() : sheet.animate(
+      [{height: sheet.style.height}, {height: sheet.scrollHeight + 'px'}],
+      {duration: 1050, easing: 'cubic-bezier(.2,.65,.25,1)', fill: 'backwards'}
+    ).finished;
+    sheet.style.height = 'auto';
     status.textContent = '';
     async function turnPages(field, index) {
       const turns = 7 + index * 2;
@@ -107,19 +138,11 @@
       }
       field.value = finalDate[index];
     }
-    Promise.all(dateFields.map(turnPages)).then(async () => {
-      if (!reducedMotion.matches) {
-        await calendarLeaf.animate([
-          {transform: 'rotateX(0)', opacity: 1},
-          {transform: 'rotateX(54deg)', opacity: 1, offset: .58},
-          {transform: 'rotateX(88deg)', opacity: 0}
-        ], {duration: 520, easing: 'cubic-bezier(.26,.72,.28,1)'}).finished;
-      }
-      calendarLeaf.hidden = true;
+    Promise.all([opening, ...dateFields.map(turnPages)]).then(() => {
+      sheet.inert = false;
       calendarMonth.classList.add('is-revealed');
       calendarMonth.removeAttribute('aria-hidden');
       status.textContent = 'Saturday, ' + finalDate.join(' ') + '.';
-      const transferFocus = document.activeElement === revealButton;
       revealButton.hidden = true;
       calendarLink.hidden = false;
       if (transferFocus) calendarLink.focus({preventScroll: true});

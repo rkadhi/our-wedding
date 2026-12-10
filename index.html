@@ -17,8 +17,8 @@
   <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/sunset-together.jpeg" as="image">
   <link rel="preload" as="image" href="assets/brand/rj-monogram.png">
-  <link rel="stylesheet" href="styles.css?v=20261210-heart-date">
-  <script src="app.js?v=20261209-ivory-calendar" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261210-pull-scroll">
+  <script src="app.js?v=20261210-pull-scroll" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to the invitation</a>
@@ -71,15 +71,13 @@
       </div>
       <div class="date-experience reveal">
         <div class="calendar-reveal">
+          <div class="scroll-sheet" id="scroll-sheet">
           <div class="calendar-fields" id="calendar-fields" role="group" aria-label="Wedding date">
             <label>Day<input readonly value="16" tabindex="-1"></label>
             <label>Month<input readonly value="January" tabindex="-1"></label>
             <label>Year<input readonly value="2027" tabindex="-1"></label>
           </div>
           <div class="calendar-pages">
-            <div class="calendar-leaf" id="calendar-leaf" aria-hidden="true" hidden>
-              <img src="assets/brand/rj-monogram.png" alt="" width="1312" height="1199">
-            </div>
             <table class="calendar-month" id="calendar-month" aria-label="January 2027">
               <thead>
                 <tr><th scope="col" abbr="Sunday">Su</th><th scope="col" abbr="Monday">Mo</th><th scope="col" abbr="Tuesday">Tu</th><th scope="col" abbr="Wednesday">We</th><th scope="col" abbr="Thursday">Th</th><th scope="col" abbr="Friday">Fr</th><th scope="col" abbr="Saturday">Sa</th></tr>
@@ -101,8 +99,10 @@
               </tbody>
             </table>
           </div>
+          </div>
+          <div class="scroll-rod" aria-hidden="true"></div>
+          <button class="scroll-pull" id="reveal-date" type="button" aria-controls="scroll-sheet" hidden><span aria-hidden="true" class="scroll-tassel"></span>Pull to reveal our date</button>
           <div class="calendar-response">
-            <button class="calendar-action" id="reveal-date" type="button" aria-controls="calendar-fields calendar-month" hidden>Reveal our date</button>
             <a class="calendar-action" id="add-to-calendar" hidden href="assets/raj-juhi-celebrations.ics" download>Add to calendar</a>
             <p class="date-announcement" id="date-announcement" role="status"></p>
           </div>

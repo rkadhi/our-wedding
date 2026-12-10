@@ -433,25 +433,27 @@ main:focus{outline:none}
 
 .date-experience { min-width: 0; width: 100%; }
 .calendar-reveal {
-  --calendar-ink: #284237;
-  --calendar-gold: #9d7944;
+  --calendar-ink: #213b31;
+  --calendar-gold: #a37a38;
   --calendar-rule: #d9c8ac;
   width: min(100%, 450px);
   text-align: center;
   padding: clamp(16px, 3vw, 28px);
-  border: 1px solid var(--calendar-rule);
-  background: #fffbf2;
+  border: 1px solid #c6a66b;
+  background: #fffaf0;
   box-shadow: 0 12px 30px #36281b12;
 }
 .calendar-fields {
   display: grid;
   grid-template-columns: .75fr 1.65fr 1fr;
-  padding: 0 0 12px;
-  border-bottom: 1px solid var(--calendar-rule);
+  padding: 10px 0 12px;
+  border-bottom: 1px solid #c6a66b;
+  border-radius: 3px 3px 0 0;
+  background: radial-gradient(ellipse at top, #304d3f, #1c342b 76%);
 }
 .calendar-fields label {
   min-width: 0;
-  color: #765c3b;
+  color: #efd49b;
   font: 700 9px/1.4 var(--sans);
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -465,7 +467,7 @@ main:focus{outline:none}
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--calendar-ink);
+  color: #fff2da;
   text-align: center;
   font: 600 clamp(23px, 3vw, 38px)/1 var(--serif);
   font-variant-numeric: lining-nums tabular-nums;
@@ -477,7 +479,7 @@ main:focus{outline:none}
   inset: 0;
   display: grid;
   place-items: center;
-  background: #f4ebdb;
+  background: #f6eddb;
   border: 1px solid var(--calendar-rule);
   border-top: 0;
   transform-origin: top;
@@ -507,39 +509,46 @@ main:focus{outline:none}
   position: relative;
   display: inline-grid;
   place-items: center;
-  width: 28px;
-  height: 26px;
-  color: #6f5023;
+  width: 100%;
+  height: 28px;
+  padding-top: 1px;
+  color: var(--calendar-ink);
+  font-weight: 700;
 }
-.calendar-wedding-day::after {
-  content: '';
+.calendar-wedding-day svg {
   position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--calendar-gold);
-  border-radius: 46% 53% 48% 51%;
-  transform: rotate(-12deg);
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+}
+.calendar-wedding-day path {
+  fill: none;
+  stroke: var(--calendar-gold);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .calendar-month.is-revealed .calendar-wedding-day::after { animation: draw-date-ring .45s ease-out; }
-  @keyframes draw-date-ring {
-    0% { clip-path: polygon(50% 50%, 50% 0, 50% 0); }
-    25% { clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 50%); }
-    50% { clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 50% 100%); }
-    75% { clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 0 100%, 0 50%); }
-    100% { clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 0); }
+  .calendar-month.is-revealed .calendar-wedding-day path {
+    stroke-dasharray: 1;
+    animation: draw-date-heart .5s ease-out both;
   }
+  @keyframes draw-date-heart { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 }
 .calendar-response { display: grid; place-items: center; margin-top: 13px; min-height: 46px; }
 .calendar-reveal .calendar-action {
   padding-inline: 16px;
-  border: 0;
-  border-bottom: 1px solid var(--calendar-gold);
-  border-radius: 0;
-  background: transparent;
+  border: 1px solid #c6a66b;
+  border-radius: 4px;
+  background: #eed6a7;
   color: var(--calendar-ink);
   cursor: pointer;
 }
-.calendar-reveal .calendar-action:hover { background: #f4ebdb; }
+.calendar-reveal .calendar-action:hover { background: #f9e6c0; }
 .calendar-reveal .calendar-action:focus-visible { outline-color: var(--calendar-ink); }
 .calendar-action[hidden] { display: none; }
 .calendar-reveal .calendar-action[aria-disabled="true"] { cursor: progress; }

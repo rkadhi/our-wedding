@@ -132,30 +132,12 @@ main:focus{outline:none}
 }
 .entrance-group { width: min(100%, 510px); text-align: center; }
 .entrance-blessing {
-  --logo-width: clamp(48px, 9svh, 79px);
   display: grid;
   justify-items: center;
   gap: 7px;
   margin: 0 auto clamp(14px, 2.5svh, 24px);
   padding-block: 6px 4px;
   background: radial-gradient(ellipse at center, #fff4daed, #fff4da00 70%);
-}
-.entrance-crest {
-  display: flex;
-  align-items: center;
-  gap: clamp(9px, 2.5vw, 19px);
-}
-.entrance-crest::before, .entrance-crest::after {
-  content: '';
-  width: clamp(28px, 10vw, 62px);
-  height: 9px;
-  background:
-    linear-gradient(45deg, #926639, #be9a57) right center / 5px 5px no-repeat,
-    linear-gradient(90deg, transparent, #896039) left center / calc(100% - 2px) 1px no-repeat;
-}
-.entrance-crest::after { transform: scaleX(-1); }
-.entrance-crest .cover-monogram {
-  filter: brightness(0) saturate(100%) invert(35%) sepia(62%) saturate(595%) hue-rotate(8deg) brightness(91%) contrast(91%);
 }
 .entrance-blessing .cover-blessing { color: #472a35; text-shadow: 0 1px 1px #fff4da; }
 .door-frame { display: grid; }
@@ -172,7 +154,7 @@ main:focus{outline:none}
   content: ''; width: 14px; height: 19px; border: 3px solid #cdad75;
   border-top-color: #f1d899; border-radius: 50%; box-shadow: 0 -3px 0 -1px #977544, 0 2px 3px #231720;
 }
-.stationery-cover > :is(h2, p, img, .door-pulls) { position: relative; }
+.stationery-cover > :is(.door-monogram, .door-pulls) { position: relative; }
 .stationery-cover .door-hit {
   position: absolute; inset: 0; width: 100%; height: 100%; padding: 0;
   border: 0; border-radius: inherit; background: transparent; cursor: pointer;
@@ -204,13 +186,23 @@ main:focus{outline:none}
   border-radius: inherit;
   pointer-events: none;
 }
+.door-monogram {
+  --logo-width: clamp(76px, 13svh, 116px);
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: calc(var(--logo-width) * 1.2);
+  aspect-ratio: 1;
+  border: 3px double #d1ad74;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 30%, #704957, #482e3d 78%);
+  box-shadow: 0 3px 7px #21141c69, inset 0 0 0 4px #422935;
+}
 .cover-monogram { width: var(--logo-width); height: auto;
   /* Offset the transparent edges of the monogram so the visible ink sets the spacing. */
   margin-block: calc(-.199 * var(--logo-width)) calc(-.152 * var(--logo-width));
   filter: brightness(0) saturate(100%) invert(89%) sepia(28%) saturate(487%) hue-rotate(341deg); }
 .cover-blessing { font-size: clamp(14px, 2.2svh, 18px); color: #efd49b; }
-.stationery-cover h2 { font: 500 clamp(45px, 10vw, 86px)/.95 var(--serif); text-align: center; }
-.stationery-cover h2 em { color: #e3be80; }
 .entrance-group .gate-trigger {
   position: relative;
   margin-top: clamp(24px, 4svh, 38px);
@@ -261,8 +253,7 @@ main:focus{outline:none}
 }
 @media (max-height: 480px) {
   .wedding-entrance[open] { padding: 12px; }
-  .stationery-cover { --cover-inset: 36px; --cover-gap: 8px; min-height: 210px; }
-  .stationery-cover h2 { font-size: clamp(40px, 10svh, 54px); }
+  .stationery-cover { --cover-inset: 28px; --cover-gap: 8px; min-height: 210px; }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}
 

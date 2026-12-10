@@ -147,11 +147,16 @@
           {transform: 'translateY(5px)', opacity: .6},
           {transform: 'translateY(0)', opacity: 1, offset: .48},
           {transform: 'translateY(-4px)', opacity: .7}
-        ], {duration: 90 + turn * 14, easing: 'ease-in-out'}).finished;
+        ], {duration: 370 + turn * 10, easing: 'ease-in-out'}).finished;
       }
       field.value = finalDate[index];
     }
-    Promise.all([opening, ...dateFields.map(turnPages)]).then(() => {
+    Promise.all([opening, ...dateFields.map(turnPages)]).then(async () => {
+      if (!reducedMotion.matches) {
+        const lastPosition = getComputedStyle(heart).translate;
+        await heart.animate([{translate: lastPosition}, {translate: '0px 0px'}],
+          {duration: 540, easing: 'ease-in-out'}).finished;
+      }
       sheet.inert = false;
       heart.style.removeProperty('translate');
       calendarMonth.classList.remove('is-pending', 'is-roaming');

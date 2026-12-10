@@ -536,7 +536,7 @@ main:focus{outline:none}
 .calendar-month.is-pending .calendar-wedding-day svg { opacity: 0; }
 .calendar-month.is-roaming .calendar-wedding-day svg {
   opacity: 1;
-  transition: translate 85ms ease-in-out;
+  transition: translate 370ms ease-in-out;
 }
 .calendar-wedding-day path {
   fill: none;
@@ -548,7 +548,7 @@ main:focus{outline:none}
 @media (prefers-reduced-motion: no-preference) {
   .calendar-month.is-revealed .calendar-wedding-day path {
     stroke-dasharray: 1;
-    animation: draw-date-heart .5s ease-out both;
+    animation: draw-date-heart 1s ease-out both;
   }
   @keyframes draw-date-heart { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 }

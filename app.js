@@ -147,7 +147,7 @@
           {transform: 'translateY(5px)', opacity: .6},
           {transform: 'translateY(0)', opacity: 1, offset: .48},
           {transform: 'translateY(-4px)', opacity: .7}
-        ], {duration: 530 + turn * 12, easing: 'ease-in-out'}).finished;
+        ], {duration: 180 + turn * 6, easing: 'ease-in-out'}).finished;
       }
       field.value = finalDate[index];
     }
@@ -155,7 +155,7 @@
       if (!reducedMotion.matches) {
         const lastPosition = getComputedStyle(heart).translate;
         await heart.animate([{translate: lastPosition}, {translate: '0px 0px'}],
-          {duration: 1350, easing: 'ease-in-out'}).finished;
+          {duration: 400, easing: 'ease-in-out'}).finished;
       }
       sheet.inert = false;
       heart.style.removeProperty('translate');

@@ -132,17 +132,32 @@ main:focus{outline:none}
 }
 .entrance-group { width: min(100%, 510px); text-align: center; }
 .entrance-blessing {
-  --logo-width: clamp(42px, 8svh, 69px);
+  --logo-width: clamp(48px, 9svh, 79px);
   display: grid;
   justify-items: center;
-  gap: 6px;
-  width: max-content;
-  margin: 0 auto clamp(12px, 2.4svh, 22px);
-  padding: 9px 18px;
-  border: 1px solid #c6a66b;
-  border-radius: 3px;
-  background: #513744;
+  gap: 7px;
+  margin: 0 auto clamp(14px, 2.5svh, 24px);
+  padding-block: 6px 4px;
+  background: radial-gradient(ellipse at center, #fff4daed, #fff4da00 70%);
 }
+.entrance-crest {
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 2.5vw, 19px);
+}
+.entrance-crest::before, .entrance-crest::after {
+  content: '';
+  width: clamp(28px, 10vw, 62px);
+  height: 9px;
+  background:
+    linear-gradient(45deg, #926639, #be9a57) right center / 5px 5px no-repeat,
+    linear-gradient(90deg, transparent, #896039) left center / calc(100% - 2px) 1px no-repeat;
+}
+.entrance-crest::after { transform: scaleX(-1); }
+.entrance-crest .cover-monogram {
+  filter: brightness(0) saturate(100%) invert(35%) sepia(62%) saturate(595%) hue-rotate(8deg) brightness(91%) contrast(91%);
+}
+.entrance-blessing .cover-blessing { color: #472a35; text-shadow: 0 1px 1px #fff4da; }
 .door-frame { display: grid; }
 .door-frame .stationery-cover { grid-area: 1 / 1; }
 .door-inlay { position: absolute; inset: 14px 17px; pointer-events: none; }

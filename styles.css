@@ -536,8 +536,8 @@ main:focus{outline:none}
 .calendar-month.is-pending .calendar-wedding-day svg { opacity: 0; }
 .calendar-month.is-roaming .calendar-wedding-day svg {
   opacity: 1;
-  transform: translate(-50%, -78%) scale(.32);
-  transition: translate 490ms linear;
+  transform: translate(-50%, -86%) scale(.64);
+  transition: translate 700ms ease-in-out;
 }
 .calendar-month.is-roaming .calendar-wedding-day path {
   fill: var(--calendar-gold);

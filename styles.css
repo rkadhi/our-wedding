@@ -131,6 +131,18 @@ main:focus{outline:none}
   background: linear-gradient(#30261e1c, #30261e54), #bd9a76 url('assets/entrance/wedding-garden-desktop.webp') center / cover;
 }
 .entrance-group { width: min(100%, 510px); text-align: center; }
+.entrance-blessing {
+  --logo-width: clamp(42px, 8svh, 69px);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: max-content;
+  margin: 0 auto clamp(12px, 2.4svh, 22px);
+  padding: 9px 18px;
+  border: 1px solid #c6a66b;
+  border-radius: 3px;
+  background: #513744;
+}
 .door-frame { display: grid; }
 .door-frame .stationery-cover { grid-area: 1 / 1; }
 .door-inlay { position: absolute; inset: 14px 17px; pointer-events: none; }
@@ -154,7 +166,7 @@ main:focus{outline:none}
 .stationery-cover {
   --cover-inset: clamp(48px, 10.5svh, 92px);
   --cover-gap: clamp(12px, 2.2svh, 20px);
-  --logo-width: clamp(50px, 11svh, 88px);
+  min-height: clamp(260px, 49svh, 400px);
   width: min(100%, 510px);
   position: relative;
   display: grid;
@@ -234,7 +246,7 @@ main:focus{outline:none}
 }
 @media (max-height: 480px) {
   .wedding-entrance[open] { padding: 12px; }
-  .stationery-cover { --cover-inset: 36px; --cover-gap: 8px; }
+  .stationery-cover { --cover-inset: 36px; --cover-gap: 8px; min-height: 210px; }
   .stationery-cover h2 { font-size: clamp(40px, 10svh, 54px); }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}

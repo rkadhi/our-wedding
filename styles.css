@@ -780,3 +780,52 @@ main:focus{outline:none}
   .function-cards .function-card { flex: 0 0 80%; scroll-snap-align: center; scale: .93; transition: scale .3s ease; }
   .function-cards .function-card.is-centered { scale: 1; }
 }
+
+.wedding-entrance[open] {
+  background-image: linear-gradient(#f0c7d142,#6a3b461a), url('assets/entrance/wedding-garden-mobile.webp');
+}
+@media (orientation: landscape) {
+  .wedding-entrance[open] {
+    background-image: linear-gradient(#f0c7d142,#6a3b461a), url('assets/entrance/wedding-garden-desktop.webp');
+  }
+}
+.entrance-group { width: min(88%, 430px, calc((100svh - 140px) * .75)); }
+.stationery-cover.pink-haveli {
+  min-height: 0;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(90deg, #e6a2b14a, transparent 42% 58%, #e6a2b14a),
+              url('assets/entrance/carved-haveli-doors.webp') center / 100% 100%;
+  border: 2px solid #ad7e53;
+  border-radius: 4px;
+  box-shadow: 0 0 0 5px #dbabb0, 0 0 0 6px #a57246, 0 15px 35px #5a3c38aa;
+}
+.pink-haveli::before, .pink-haveli .door-inlay, .pink-haveli .door-pulls { display: none; }
+.pink-haveli .door-word {
+  top: 41%;
+  color: #71384a;
+  text-shadow: 0 1px 1px #fff3d9;
+  font-size: clamp(21px, 6vw, 32px);
+}
+.pink-haveli .door-word-left { left: 28%; }
+.pink-haveli .door-word-right { left: 72%; }
+.pink-haveli .auspicious-mark { top: 40%; background-color: #f1d7b1; }
+.pink-haveli .door-monogram {
+  --logo-width: clamp(52px, 12vw, 74px);
+  top: 51%;
+  background: radial-gradient(circle at 45% 30%, #af657b, #793f52 78%);
+  box-shadow: 0 3px 7px #68433180, inset 0 0 0 4px #763c4c;
+  border-color: #ebcb8f;
+}
+.pink-haveli .toran-flower { top: calc(var(--y) - 3%); }
+.pink-haveli .door-toran::before, .pink-haveli .door-toran::after { top: 5%; }
+.entrance-group .gate-trigger {
+  background: #fff0dd;
+  border-color: #b88562;
+  color: #703d50;
+}
+
+@media (max-height: 480px) {
+  .entrance-group { width: min(88%, 430px, calc((100svh - 105px) * .75)); }
+  .pink-haveli .door-monogram { --logo-width: 43px; top: 54%; }
+  .pink-haveli .door-word { font-size: 18px; }
+}

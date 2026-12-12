@@ -888,3 +888,54 @@ main:focus{outline:none}
   background: radial-gradient(circle at 34% 28%, #f4dba4, #bd9353 55%, #7d5629);
   box-shadow: 0 1px 2px #57320f60;
 }
+
+#our-story .story-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(5px, 1vw, 12px);
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+#our-story .story-pair figure { width: 100%; margin: 0; }
+#our-story .story-pair .photo-link {
+  display: block;
+  padding: clamp(3px, .65vw, 7px);
+  border: 1px solid #b6905a;
+  background: #fbf6eb;
+}
+#our-story .story-pair img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transform: none;
+}
+#our-story .story-pair figcaption { text-align: center; font-size: clamp(16px, 2.3vw, 24px); }
+#our-story .story-words { max-width: 600px; margin: clamp(40px, 6vw, 75px) auto 0; text-align: center; }
+.site-footer.raahi-footer {
+  justify-content: center;
+  padding: clamp(27px, 4.5vw, 44px) 16px;
+  background: #4b303e;
+  text-align: center;
+}
+.raahi-footer > p:last-child {
+  width: auto;
+  padding: 0;
+  border: 0;
+  color: #ecd3a1;
+  font: 500 clamp(30px, 5vw, 50px)/1 var(--serif);
+  letter-spacing: 0;
+}
+.raahi-footer p::before {
+  content: '';
+  display: block;
+  width: 52px;
+  height: 1px;
+  margin: 0 auto 12px;
+  background: linear-gradient(90deg, transparent, #d4ab71, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready #our-story .story-pair .reveal,
+  .motion-ready .raahi-footer .reveal { transform: none; }
+  .motion-ready #our-story .story-adventure.is-visible { transition-delay: .17s; }
+}

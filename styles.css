@@ -333,6 +333,15 @@ main:focus{outline:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal{opacity:1;transform:none}.date-paper.is-revealed .date-cover{display:none}.hero-media img{filter:none}.gallery-photo:hover img{transform:none}.button:hover{transform:none}}
 
+.celebrations.section-pad {
+  padding-block: clamp(40px, 6vw, 88px);
+}
+.celebrations .section-heading h2 {
+  margin-top: clamp(12px, 1.5vw, 20px);
+}
+.celebrations .section-heading > p:last-child {
+  margin-top: 12px;
+}
 .function-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -341,7 +350,7 @@ main:focus{outline:none}
 
 .function-day {
   max-width: 1200px;
-  margin: clamp(36px, 5vw, 64px) auto 0;
+  margin: clamp(26px, 3.5vw, 48px) auto 0;
 }
 
 .function-day-title {
@@ -352,6 +361,7 @@ main:focus{outline:none}
 }
 
 .function-card {
+  min-width: 0;
   --function-accent: #794455;
   --function-art-image: url('assets/celebrations/function-scenes.webp');
   --function-art-position: top;
@@ -439,7 +449,8 @@ main:focus{outline:none}
 .function-copy h4 {
   margin-top: 8px;
   color: var(--wine);
-  font-size: clamp(31px, 3.3vw, 52px);
+  font-size: clamp(31px, 2.6vw, 40px);
+  text-wrap: balance;
   line-height: 1;
 }
 
@@ -764,12 +775,6 @@ main:focus{outline:none}
   .sunset-hero .hero-media::after { display: none; }
 }
 
-@media (max-width:760px) {
-  .function-cards { display: flex; gap: 0; padding-inline: 0; scroll-snap-type: x mandatory; }
-  .function-cards::before, .function-cards::after { content: ''; flex: 0 0 10%; }
-  .function-cards .function-card { flex: 0 0 80%; scroll-snap-align: center; scale: .93; transition: scale .3s ease; }
-  .function-cards .function-card.is-centered { scale: 1; }
-}
 
 .wedding-entrance[open] {
   background-image: linear-gradient(#f0c7d142,#6a3b461a), url('assets/entrance/wedding-garden-mobile.webp');

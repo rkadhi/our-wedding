@@ -61,15 +61,6 @@
 
   const mobileCards = window.matchMedia('(max-width: 760px)');
   document.querySelectorAll('.function-cards').forEach(row => {
-    const cards = Array.from(row.children);
-    const markCentered = () => {
-      const center = row.getBoundingClientRect().left + row.clientWidth / 2;
-      const distance = card => Math.abs(card.getBoundingClientRect().left + card.getBoundingClientRect().width / 2 - center);
-      const active = cards.reduce((best, card) => distance(card) < distance(best) ? card : best);
-      cards.forEach(card => card.classList.toggle('is-centered', card === active));
-    };
-    row.addEventListener('scroll', markCentered, {passive: true});
-    new ResizeObserver(markCentered).observe(row);
     let resumeAt = 0;
     const delayAutoplay = () => {resumeAt = Date.now() + 10000;};
     for (const event of ['pointerdown', 'pointerup', 'pointercancel', 'wheel', 'keydown']) {

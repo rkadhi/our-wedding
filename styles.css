@@ -554,16 +554,6 @@ main:focus{outline:none}
 .venue .text-link.light { border-color: #aa9e98; }
 .lightbox button { min-height: 44px; border-radius: 5px; }
 
-.story-photographs {
-  display: grid;
-  grid-template-columns: 2.25fr 1fr;
-  gap: clamp(8px, 2vw, 26px);
-  align-items: center;
-  max-width: 1040px;
-  margin: clamp(48px, 7vw, 100px) auto 0;
-}
-.story-photographs img { width: 100%; height: auto; }
-
 .date-experience { min-width: 0; width: 100%; }
 .calendar-reveal {
   --calendar-ink: #49323e;
@@ -921,7 +911,24 @@ main:focus{outline:none}
   font: italic 400 clamp(17px, 4.46vw, 26px)/1.2 "Times New Roman", serif;
   text-align: center;
 }
-#our-story .story-words { max-width: 600px; margin: clamp(40px, 6vw, 75px) auto 0; text-align: center; }
+#our-story .story-words {
+  max-width: 36rem;
+  margin: clamp(40px, 5vw, 64px) auto 0;
+  text-align: center;
+}
+.story-words h3 { margin-top: 12px; }
+.story-words > p:last-child {
+  max-width: 40ch;
+  margin: 14px auto 0;
+  text-wrap: pretty;
+}
+.story-photographs {
+  width: min(100%, 720px);
+  margin: clamp(20px, 3vw, 32px) auto 0;
+}
+.story-photographs img { aspect-ratio: 4 / 5; }
+.story-photographs a:first-child img { object-position: 40% center; }
+#our-story .story-ending { margin-top: clamp(32px, 4vw, 52px); }
 .site-footer.raahi-footer {
   justify-content: center;
   padding: clamp(27px, 4.5vw, 44px) 16px;

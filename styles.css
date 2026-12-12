@@ -835,6 +835,7 @@ main:focus{outline:none}
 .pink-haveli .door-word {
   top: 31%;
   width: 19cqw;
+  scale: .88;
   min-width: 0;
   height: 11cqw;
   padding: 0;

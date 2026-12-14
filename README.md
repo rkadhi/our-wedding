@@ -11,7 +11,7 @@ An original static wedding invitation for 15–16 January 2027. The production f
 - Animated date reveal, photographic story, six-function schedule, keyboard-accessible photo viewer, venue map and directions.
 - Video section, film navigation, player, selection controls and playback code removed at the couple’s request. The page loads no video.
 - An original transparent R&J monogram on the entrance gates, date seal, closing and footer.
-- No RSVP form, first-party analytics, backend, subscription, paid template, or API key.
+- A background request counts invitation page loads, including refreshes. The report is owner-only. The tracker respects Global Privacy Control and Do Not Track.
 - The invitation text is original editorial copy. It does not invent a meeting date, proposal story or other biographical milestones.
 - The printed invitation was used for names, dates, function starts and venue. Its private contact/address details are not published.
 

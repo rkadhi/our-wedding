@@ -236,7 +236,7 @@
     }, {passive: true});
   }
 
-  const venueAddress = 'King Water Park & Resort, Virpur–Junagadh Highway, Taluka Jetpur, Rajkot district, Gujarat, India';
+  const venueAddress = 'King Water Park & Resort, Rajkot–Junagadh National Highway, Near Virpur, Gujarat – 360380';
   async function copyText(text, statusElement, successText) {
     try {
       await navigator.clipboard.writeText(text);

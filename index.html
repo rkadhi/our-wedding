@@ -15,7 +15,29 @@
   <title>Raj & Juhi · Our forever begins</title>
   <link rel="icon" href="assets/brand/rj-monogram.png" type="image/png">
   <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/photos/sunset-together.jpeg" as="image">
+  <link rel="preload" href="assets/entrance/carved-haveli-doors.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/entrance/wedding-garden-mobile.webp" as="image" media="(orientation: portrait)">
+  <link rel="preload" href="assets/entrance/wedding-garden-desktop.webp" as="image" media="(orientation: landscape)">
+  <style>html.entrance-loading .wedding-entrance .entrance-group { visibility: hidden; }</style>
+  <script>
+    document.documentElement.classList.add('entrance-loading');
+    (() => {
+      const ready = src => {
+        const image = new Image();
+        image.src = src;
+        return image.decode().catch(() => {});
+      };
+      const reveal = () => document.documentElement.classList.remove('entrance-loading');
+      Promise.all([
+        ready('assets/entrance/carved-haveli-doors.webp'),
+        ready('assets/brand/rj-monogram.png'),
+        ready(matchMedia('(orientation: landscape)').matches
+          ? 'assets/entrance/wedding-garden-desktop.webp'
+          : 'assets/entrance/wedding-garden-mobile.webp')
+      ]).then(reveal, reveal);
+      setTimeout(reveal, 8000);
+    })();
+  </script>
   <link rel="preload" as="image" href="assets/brand/rj-monogram.png">
   <link rel="stylesheet" href="styles.css?v=20261213-original-schedule">
   <script defer src="visit.js?v=20261215-device-details"></script>
@@ -109,7 +131,7 @@
           <p class="invitation-copy">Two days of laughter, a little dancing, and a lifetime about to begin. We would love to have you beside us as we celebrate our wedding.</p>
         </div>
         <figure class="hero-media">
-          <a class="photo-link" href="assets/photos/sunset-together.jpeg" data-caption="Our favourite place is together." aria-label="View our sunset photograph"><img src="assets/photos/sunset-together.jpeg" alt="Raj and Juhi smiling together beside a lake under a golden sunset" width="1536" height="2048" fetchpriority="high" decoding="async"></a>
+          <a class="photo-link" href="assets/photos/sunset-together.jpeg" data-caption="Our favourite place is together." aria-label="View our sunset photograph"><img src="assets/photos/sunset-together.jpeg" alt="Raj and Juhi smiling together beside a lake under a golden sunset" width="1536" height="2048" fetchpriority="low" decoding="async"></a>
           <figcaption>With you, every moment.</figcaption>
         </figure>
         <span class="hero-side-note" aria-hidden="true">Our wedding · Our favourite people · Our forever</span>
